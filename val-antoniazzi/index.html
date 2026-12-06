@@ -261,6 +261,70 @@
   .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;opacity:0;animation:ring 6s var(--ease) 3s infinite}
   @keyframes ring{0%{opacity:.6;transform:scale(1)}18%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
 
+
+  /* ---- Toque tech suave: luz, vidro e bordas luminosas ---- */
+  @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+  :root{--glass:color-mix(in oklch, var(--white) 58%, transparent);--glass-line:rgba(255,255,255,.75);
+    --glow-a:oklch(80% .09 25);--glow-b:oklch(86% .07 60);--glow-c:oklch(82% .06 340)}
+  body{background:var(--cream)}
+  /* campo de luz fixo atrás de toda a página */
+  body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(28vmax 28vmax at 78% 18%, oklch(88% .07 30 / .75), transparent 70%),
+      radial-gradient(24vmax 24vmax at 12% 62%, oklch(91% .05 340 / .6), transparent 70%),
+      radial-gradient(30vmax 30vmax at 60% 95%, oklch(92% .05 65 / .7), transparent 70%);
+    filter:blur(20px);animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(-3vmax,2vmax,0) rotate(6deg)}}
+  /* grade de pontos fina, só perto da foto */
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(circle, oklch(55% .07 35 / .22) 1px, transparent 1.4px);background-size:22px 22px;
+    mask-image:radial-gradient(40vw 60vh at 74% 50%, #000 10%, transparent 70%)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero{background:transparent}
+  .about{background:color-mix(in oklch, var(--white) 45%, transparent)}
+  .explain{background:transparent}
+  .steps,.band-wrap{background:color-mix(in oklch, var(--sand) 55%, transparent)}
+
+  /* vidro fosco */
+  .glass,.career,.arch-frame .tag,.also,header.scrolled,.treat-row .btn-line,.specialties li{
+    background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 18px 40px -28px oklch(40% .07 35 / .45)}
+  header.scrolled{border-width:0 0 1px}
+  .also{border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2rem)}
+
+  /* borda luminosa que gira ao passar o mouse */
+  .glow{position:relative;isolation:isolate}
+  .glow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+    background:conic-gradient(from var(--ang), transparent 0 40%, var(--glow-a), var(--glow-b), var(--glow-c), transparent 85%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity var(--t-std) var(--ease);animation:spin 5s linear infinite}
+  .glow:hover::after,.glow:focus-within::after{opacity:1}
+  @keyframes spin{to{--ang:360deg}}
+
+  /* halo de luz atrás da foto */
+  .hero-art .arch-frame::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side, oklch(84% .09 30 / .8), oklch(90% .06 60 / .35) 55%, transparent);
+    filter:blur(24px);animation:halo 7s ease-in-out infinite alternate}
+  @keyframes halo{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+  .arch-frame{background:linear-gradient(in oklch 160deg, rgba(255,255,255,.85), oklch(88% .05 35 / .6));border:1px solid var(--glass-line)}
+
+  /* botão principal com brilho que passa */
+  .btn-primary{position:relative;overflow:hidden;background:linear-gradient(in oklch 120deg, oklch(50% .09 35), oklch(40% .07 28))}
+  .btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    transform:translateX(-120%);animation:sheen 5.5s var(--ease) 2s infinite}
+  @keyframes sheen{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
+  .btn-primary:hover{background:linear-gradient(in oklch 120deg, oklch(44% .08 32), oklch(34% .06 26))}
+
+  /* passos e faixa de chamada em vidro */
+  .step{background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;padding:1.6rem 1.4rem;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .band{position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;
+    background:radial-gradient(closest-side, oklch(80% .1 40 / .55), transparent);filter:blur(10px);animation:halo 8s ease-in-out infinite alternate}
+  .contact{position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;width:50vw;height:50vw;left:-15vw;bottom:-25vw;border-radius:50%;
+    background:radial-gradient(closest-side, oklch(55% .09 30 / .45), transparent);filter:blur(30px);pointer-events:none}
+  .contact .wrap{position:relative}
+
   @media (max-width:960px){
     .hero-grid,.about-grid,.explain-grid,.faq-grid,.contact-grid,.band{grid-template-columns:1fr}
     .hero-art{max-width:380px;width:82%;margin:0 auto}
@@ -337,7 +401,7 @@
       <p>Minha formação em saúde está presente em cada atendimento: antes de qualquer procedimento, avalio a pele, o histórico e o objetivo de cada pessoa. O resultado que busco é natural, seguro e feito para durar.</p>
       <p>Atendo num espaço pensado para ser a sua segunda casa, dedicado a tratamentos faciais e corporais, à beleza e ao bem-estar.</p>
     </div>
-    <div class="career" data-reveal>
+    <div class="career glow" data-reveal>
       <div class="seal"><div><strong>CRBM</strong>21641<br>Biomédica</div></div>
       <h3 class="career-title">Formação e trajetória</h3>
       <ul class="timeline" aria-label="Formação e trajetória">
@@ -395,7 +459,7 @@
         <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Estou em pós-operatório e quero saber sobre o acompanhamento.">Perguntar</a>
       </div>
     </div>
-    <div class="also" data-reveal>
+    <div class="also glow" data-reveal>
       <h3>Também faço</h3>
       <ul>
         <li>Skinbooster</li><li>Bioestimulador de colágeno</li><li>Limpeza de pele</li><li>LEDterapia para acne</li><li>Ventosaterapia</li><li>Cuidado com cicatrizes</li>
@@ -410,17 +474,17 @@
   <div class="wrap">
     <h2>Do primeiro contato ao resultado</h2>
     <div class="steps-grid">
-      <div class="step" data-reveal><h3>Contato</h3><p>Você me chama no WhatsApp e escolhemos o melhor dia e horário.</p></div>
-      <div class="step" data-reveal><h3>Avaliação</h3><p>Conversamos sobre sua pele, seu histórico e o que você deseja.</p></div>
-      <div class="step" data-reveal><h3>Protocolo</h3><p>Monto o plano de tratamento indicado para o seu caso.</p></div>
-      <div class="step" data-reveal><h3>Acompanhamento</h3><p>Sigo com você no retorno e nas próximas sessões.</p></div>
+      <div class="step glow" data-reveal><h3>Contato</h3><p>Você me chama no WhatsApp e escolhemos o melhor dia e horário.</p></div>
+      <div class="step glow" data-reveal><h3>Avaliação</h3><p>Conversamos sobre sua pele, seu histórico e o que você deseja.</p></div>
+      <div class="step glow" data-reveal><h3>Protocolo</h3><p>Monto o plano de tratamento indicado para o seu caso.</p></div>
+      <div class="step glow" data-reveal><h3>Acompanhamento</h3><p>Sigo com você no retorno e nas próximas sessões.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band-wrap">
   <div class="wrap">
-    <div class="band" data-reveal>
+    <div class="band glow" data-reveal>
       <div>
         <h2>Agende sua avaliação</h2>
         <p>Atendimento individual, com hora marcada, no Barreiro.</p>
@@ -460,7 +524,7 @@
         <a href="https://www.facebook.com/EsteticaValAntoniazzi/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
       </div>
     </div>
-    <div class="map">
+    <div class="map glow">
       <iframe title="Mapa do consultório da Dra. Val Antoniazzi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Sinfr%C3%B4nio+Brochado,+624,+Barreiro,+Belo+Horizonte+MG&output=embed"></iframe>
     </div>
   </div>
