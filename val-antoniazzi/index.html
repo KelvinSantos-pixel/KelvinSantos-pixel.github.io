@@ -513,7 +513,8 @@
   .ba-c{grid-column:2;grid-row:1 / span 2}
   .compare{position:relative;overflow:hidden;--pos:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:var(--sand)}
   .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-  .ba-c .compare{height:100%}
+  .ba-c{display:flex;flex-direction:column}
+  .ba-c .compare{flex:1;min-height:0;height:auto}
   .cmp-after{clip-path:inset(0 0 0 var(--pos))}
   .cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
   .cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;color:var(--rose-deep);
@@ -1088,11 +1089,23 @@
     const range = c.querySelector('.cmp-range');
     const set = v => { c.style.setProperty('--pos', v + '%'); c.querySelector('.cmp-l').style.opacity = v < 12 ? 0 : 1; c.querySelector('.cmp-r').style.opacity = v > 88 ? 0 : 1; };
     range.addEventListener('input', () => set(range.value));
-    // dica de uso: a linha desliza uma vez quando a foto aparece
-    if (!reduce) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
-      const seq = [50, 28, 72, 50]; let i = 0; const step = () => { if (++i >= seq.length) return; const from = +range.value, to = seq[i], t0 = performance.now();
-        const anim = t => { const k = Math.min(1, (t - t0) / 650), e2 = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e2; range.value = v; set(v); k < 1 ? requestAnimationFrame(anim) : setTimeout(step, 120); };
-        requestAnimationFrame(anim); }; setTimeout(step, 400); }, {threshold:.6}).observe(c);
+    // dica de uso: ao aparecer na tela, a linha passeia 3 vezes; parar na hora se a cliente mexer
+    let touched = false, running = false;
+    ['pointerdown','keydown'].forEach(ev => range.addEventListener(ev, () => { touched = true; }));
+    const play = () => {
+      if (reduce || touched || running) return; running = true;
+      const seq = [50, 25, 75, 25, 75, 25, 75, 50]; let i = 0;
+      const step = () => {
+        if (touched || ++i >= seq.length) { running = false; return; }
+        const from = +range.value, to = seq[i], t0 = performance.now(), dur = i === 1 || i === seq.length - 1 ? 650 : 900;
+        const anim = t => { if (touched) { running = false; return; }
+          const k = Math.min(1, (t - t0) / dur), e2 = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, v = from + (to - from) * e2;
+          range.value = v; set(v); k < 1 ? requestAnimationFrame(anim) : setTimeout(step, 90); };
+        requestAnimationFrame(anim);
+      };
+      setTimeout(step, 300);
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }, {threshold:.6}).observe(c);
   });
 </script>
 </body>
