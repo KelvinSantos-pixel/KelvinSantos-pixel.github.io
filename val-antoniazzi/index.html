@@ -378,13 +378,14 @@
   .gnav:hover{background:var(--rose-deep);color:var(--white)}
   .gnav svg{width:20px;height:20px}
   .rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw, calc((100vw - 1180px)/2));
-    padding:0 max(5vw, calc((100vw - 1180px)/2)) 1rem;scrollbar-width:none;
+    padding:0 0 1rem max(5vw, calc((100vw - 1180px)/2));scrollbar-width:none;
     -webkit-mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)}
   .rail::-webkit-scrollbar{display:none}
   .shot{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4.6;margin:0;
     box-shadow:0 30px 50px -34px oklch(35% .08 30 / .7);border:1px solid var(--glass-line)}
   .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
   .shot:hover img{transform:scale(1.06)}
+  .shot-val img{object-position:50% 15%}
   .shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:.8rem 1rem;border-radius:18px;font-size:.82rem;color:var(--muted);line-height:1.35;
     background:color-mix(in oklch, var(--white) 72%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--glass-line)}
   .shot figcaption b{display:block;font-family:var(--display);font-weight:500;font-size:1.05rem;color:var(--ink)}
@@ -578,7 +579,7 @@
   <div class="rail" tabindex="0" aria-label="Fotos de tratamentos, role para o lado">
       <figure class="shot"><img src="galeria/led-azul.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia azul, controle da acne"><figcaption><b>LEDterapia azul</b>controle da acne</figcaption></figure>
       <figure class="shot"><img src="galeria/alta-frequencia.jpg" width="600" height="1067" loading="lazy" alt="Alta frequência, ação calmante e antisséptica"><figcaption><b>Alta frequência</b>ação calmante e antisséptica</figcaption></figure>
-      <figure class="shot"><img src="galeria/val-espaco.jpg" width="600" height="1067" loading="lazy" alt="Dra. Val no consultório, atendimento individual"><figcaption><b>Dra. Val no consultório</b>atendimento individual</figcaption></figure>
+      <figure class="shot shot-val"><img src="val.jpg" width="720" height="960" loading="lazy" alt="Dra. Val Antoniazzi de jaleco no consultório"><figcaption><b>Dra. Val no consultório</b>atendimento individual</figcaption></figure>
       <figure class="shot"><img src="galeria/microagulhamento.jpg" width="600" height="1067" loading="lazy" alt="Microagulhamento, estímulo de colágeno"><figcaption><b>Microagulhamento</b>estímulo de colágeno</figcaption></figure>
       <figure class="shot"><img src="galeria/led-vermelho.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia vermelha, pele revitalizada"><figcaption><b>LEDterapia vermelha</b>pele revitalizada</figcaption></figure>
       <figure class="shot"><img src="galeria/ventosaterapia.jpg" width="600" height="1067" loading="lazy" alt="Ventosaterapia, circulação e relaxamento"><figcaption><b>Ventosaterapia</b>circulação e relaxamento</figcaption></figure>
@@ -702,7 +703,26 @@
   });
   document.getElementById('y').textContent = new Date().getFullYear();
   const rail = document.querySelector('.rail');
-  document.querySelectorAll('.gnav').forEach(b => b.addEventListener('click', () => rail.scrollBy({left: +b.dataset.dir * rail.querySelector('.shot').offsetWidth * 1.05, behavior: reduce ? 'auto' : 'smooth'})));
+  // carrossel infinito: duplica as fotos e volta ao começo sem salto visível
+  const originals = [...rail.children];
+  originals.forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden','true'); c.querySelector('img').alt = ''; rail.appendChild(c); });
+  const setW = () => rail.children[originals.length].offsetLeft - rail.children[0].offsetLeft;
+  const stepW = () => rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  const normalize = () => { const W = setW(); if (rail.scrollLeft >= W - 2) rail.scrollLeft -= W; };
+  let normT; rail.addEventListener('scroll', () => { clearTimeout(normT); normT = setTimeout(normalize, 140); }, {passive:true});
+  const step = dir => {
+    if (dir < 0 && rail.scrollLeft < stepW() / 2) rail.scrollLeft += setW();
+    rail.scrollBy({left: dir * stepW(), behavior: reduce ? 'auto' : 'smooth'});
+  };
+  document.querySelectorAll('.gnav').forEach(b => b.addEventListener('click', () => { step(+b.dataset.dir); restart(); }));
+  let timer = null, paused = false, visible = false;
+  const tick = () => { if (!paused && visible && !document.hidden) step(1); };
+  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(tick, 3200); };
+  ['pointerenter','focusin','touchstart'].forEach(ev => rail.addEventListener(ev, () => paused = true, {passive:true}));
+  ['pointerleave','focusout'].forEach(ev => rail.addEventListener(ev, () => paused = false));
+  rail.addEventListener('touchend', () => setTimeout(() => paused = false, 4000), {passive:true});
+  new IntersectionObserver(([e]) => visible = e.isIntersecting, {threshold:.3}).observe(rail);
+  restart();
   const heroEl = document.querySelector('.hero');
   new IntersectionObserver(([e]) => document.body.classList.toggle('past-hero', !e.isIntersecting), {rootMargin:'-40% 0px 0px 0px'}).observe(heroEl);
   const header = document.querySelector('header');
