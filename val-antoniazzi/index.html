@@ -497,6 +497,40 @@
     .ba-grid{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
     .ba{scroll-snap-align:start}
   }
+
+  /* ---- epic-design: momentos ao rolar ---- */
+  .hero-copy,.hero-art{will-change:transform}
+  .hero-copy{transform:translate3d(0,calc(var(--hp,0) * -90px),0);opacity:calc(1 - var(--hp,0) * .7)}
+  .hero-art{transform:translate3d(0,calc(var(--hp,0) * -40px),0) scale(calc(1 - var(--hp,0) * .06))}
+  .hero::before{translate:0 calc(var(--hp,0) * 60px)}
+  .word-light .w{color:oklch(78% .03 35);transition:color .35s var(--ease)}
+  .word-light .w.on{color:var(--rose-deep)}
+  .mask-h{display:block;clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path .9s var(--ease-out),transform .9s var(--ease-out)}
+  .lit .mask-h,.mask-h.lit{clip-path:inset(0 0 -.2em 0);transform:none}
+  .contact{clip-path:inset(0 var(--ci,0) 0 var(--ci,0) round var(--cr,0) var(--cr,0) 0 0)}
+  /* comparador antes e depois */
+  .ba-grid{grid-template-columns:1.7fr 1fr;grid-template-rows:auto auto}
+  .ba-c{grid-column:2;grid-row:1 / span 2}
+  .compare{position:relative;overflow:hidden;--pos:50%;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:var(--sand)}
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba-c .compare{height:100%}
+  .cmp-after{clip-path:inset(0 0 0 var(--pos))}
+  .cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;color:var(--rose-deep);
+    background:color-mix(in oklch, var(--white) 80%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--glass-line);box-shadow:0 10px 24px -10px oklch(30% .06 30 / .6)}
+  .cmp-knob svg{width:20px;height:20px}
+  .cmp-tag{position:absolute;bottom:10px;padding:.25rem .7rem;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--ink);background:color-mix(in oklch, var(--white) 80%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity var(--t-quick) var(--ease)}
+  .cmp-l{left:10px}.cmp-r{right:10px}
+  .cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+  .cmp-range:focus-visible ~ .cmp-line .cmp-knob,.compare:has(.cmp-range:focus-visible) .cmp-knob{outline:2px solid var(--rose-deep);outline-offset:2px}
+  @media (max-width:960px){.ba-grid{grid-template-columns:1fr 1fr}.ba-c{grid-column:auto;grid-row:auto}.ba-a{grid-column:span 2}}
+  @media (max-width:760px){.ba-grid{grid-template-columns:1fr!important;grid-auto-flow:row!important;overflow:visible!important}.ba-a{grid-column:auto}.ba-c .compare{height:auto;aspect-ratio:508/640!important}}
+  @media (prefers-reduced-motion:reduce){
+    .hero-copy,.hero-art{transform:none;opacity:1}
+    .contact{clip-path:none}
+    .mask-h{clip-path:none;transform:none;opacity:0;transition:opacity .8s var(--ease)}
+    .lit .mask-h,.mask-h.lit{opacity:1}
+  }
   .mini-id{display:none}
   @media (max-width:960px){
     .mini-id{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;padding:.4rem 1rem .4rem .4rem;border-radius:999px;
@@ -564,7 +598,7 @@
 <main>
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <div class="mini-id" aria-hidden="true"><img src="val.jpg" alt="" width="56" height="56"><span><b>Biomédica · CRBM 21641</b>mais de 14 anos de experiência</span></div>
       <h1><span class="ln"><span>Estética avançada</span></span><span class="ln"><span>com olhar de saúde</span></span><span class="ln"><span class="sig">por Dra. Val Antoniazzi</span></span></h1>
       <p class="lead">Toxina botulínica, preenchimento labial, drenagem linfática e cuidado no pós-operatório, no Barreiro, em Belo Horizonte.</p>
@@ -632,7 +666,7 @@
   <div class="wrap explain-grid" data-reveal>
     <div>
       <h2 class="explain-h">Por que uma biomédica?</h2>
-      <blockquote>“Minha profissão é ciência. Minha missão é cuidar. Meu propósito é transformar vidas.”</blockquote>
+      <blockquote class="word-light">“Minha profissão é ciência. Minha missão é cuidar. Meu propósito é transformar vidas.”</blockquote>
       <p style="color:var(--muted);margin-top:1rem">Dra. Val Antoniazzi, no Dia do Biomédico</p>
     </div>
     <ul>
@@ -725,12 +759,39 @@
   <div class="wrap">
     <div class="treat-head" data-reveal>
       <h2>Resultados de pacientes</h2>
-      <p>Fotos de pacientes da Dra. Val, publicadas com autorização. Cada pele responde de um jeito, por isso o plano é sempre individual.</p>
+      <p>Arraste a linha sobre a foto para ver o antes e o depois. Fotos de pacientes da Dra. Val, publicadas com autorização.</p>
     </div>
     <div class="ba-grid" data-reveal>
-      <figure class="ba"><img src="midia/ad-botox.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de toxina botulínica na testa: linhas de expressão suavizadas"><figcaption><b>Botox na testa</b>Linhas de expressão suavizadas, mantendo a expressão natural.</figcaption></figure>
-      <figure class="ba"><img src="midia/ad-labial.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de preenchimento labial: lábios com mais contorno e hidratação"><figcaption><b>Preenchimento labial</b>Mais contorno e hidratação, com volume na medida.</figcaption></figure>
-      <figure class="ba"><img src="midia/ad-drenagem.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de pós-operatório com drenagem linfática: abdômen com menos inchaço"><figcaption><b>Pós-operatório</b>Menos inchaço com drenagem linfática após a cirurgia.</figcaption></figure>
+      <figure class="ba ba-a">
+        <div class="compare" style="aspect-ratio:1025/314">
+          <img src="midia/ba-botox-antes.jpg" width="1025" height="314" loading="lazy" alt="Antes: testa com linhas de expressão">
+          <img class="cmp-after" src="midia/ba-botox-depois.jpg" width="1025" height="314" loading="lazy" alt="Depois: linhas de expressão suavizadas">
+          <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+          <span class="cmp-tag cmp-l" aria-hidden="true">Antes</span><span class="cmp-tag cmp-r" aria-hidden="true">Depois</span>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Botox na testa">
+        </div>
+        <figcaption><b>Botox na testa</b>Linhas de expressão suavizadas, mantendo a expressão natural.</figcaption>
+      </figure>
+      <figure class="ba ba-b">
+        <div class="compare" style="aspect-ratio:1024/316">
+          <img src="midia/ba-labial-antes.jpg" width="1024" height="316" loading="lazy" alt="Antes: lábios finos e ressecados">
+          <img class="cmp-after" src="midia/ba-labial-depois.jpg" width="1024" height="316" loading="lazy" alt="Depois: lábios com contorno e hidratação">
+          <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+          <span class="cmp-tag cmp-l" aria-hidden="true">Antes</span><span class="cmp-tag cmp-r" aria-hidden="true">Depois</span>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Preenchimento labial">
+        </div>
+        <figcaption><b>Preenchimento labial</b>Mais contorno e hidratação, com volume na medida.</figcaption>
+      </figure>
+      <figure class="ba ba-c">
+        <div class="compare" style="aspect-ratio:508/640">
+          <img src="midia/ba-drenagem-antes.jpg" width="508" height="640" loading="lazy" alt="Antes: abdômen inchado no pós-operatório">
+          <img class="cmp-after" src="midia/ba-drenagem-depois.jpg" width="508" height="640" loading="lazy" alt="Depois: abdômen com menos inchaço">
+          <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+          <span class="cmp-tag cmp-l" aria-hidden="true">Antes</span><span class="cmp-tag cmp-r" aria-hidden="true">Depois</span>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Pós-operatório">
+        </div>
+        <figcaption><b>Pós-operatório</b>Menos inchaço com drenagem linfática após a cirurgia.</figcaption>
+      </figure>
     </div>
     <p class="ba-note">Os resultados variam de pessoa para pessoa e dependem da avaliação, do protocolo e dos cuidados em casa.</p>
   </div>
@@ -993,6 +1054,46 @@
   // vídeo dos fios: só roda quando está na tela
   const pdoV = document.querySelector('.pdo-media video');
   if (pdoV) { new IntersectionObserver(([e]) => { e.isIntersecting ? pdoV.play().catch(()=>{}) : pdoV.pause(); }, {threshold:.25}).observe(pdoV); }
+
+  // ---- epic-design: rolagem que conta a história ----
+  const heroSec = document.querySelector('.hero'), contactSec = document.querySelector('.contact');
+  let ticking = false;
+  const onScrollFx = () => {
+    ticking = false;
+    if (!reduce) {
+      const hp = Math.min(1, Math.max(0, scrollY / (innerHeight * .9)));
+      heroSec.style.setProperty('--hp', hp.toFixed(3));
+      const r = contactSec.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .8)));
+      contactSec.style.setProperty('--ci', ((1 - k) * 4).toFixed(2) + 'vw');
+      contactSec.style.setProperty('--cr', ((1 - k) * 48).toFixed(1) + 'px');
+    }
+    // palavras acendem conforme a leitura
+    document.querySelectorAll('.word-light').forEach(q => {
+      const r = q.getBoundingClientRect(), ws = q.querySelectorAll('.w');
+      const prog = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (innerHeight * .5)));
+      const n = Math.round(prog * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n));
+    });
+  };
+  document.querySelectorAll('.word-light').forEach(q => {
+    q.setAttribute('aria-label', q.textContent.trim());
+    q.innerHTML = q.textContent.trim().split(/\s+/).map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+  });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScrollFx); } }, {passive:true});
+  addEventListener('resize', onScrollFx); onScrollFx();
+  // títulos nascem por trás de uma máscara
+  const hIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); hIO.unobserve(e.target); } }), {threshold:.4});
+  document.querySelectorAll('main section:not(.hero) h2').forEach(h => { h.innerHTML = `<span class="mask-h">${h.innerHTML}</span>`; hIO.observe(h); });
+  // comparador antes e depois
+  document.querySelectorAll('.compare').forEach(c => {
+    const range = c.querySelector('.cmp-range');
+    const set = v => { c.style.setProperty('--pos', v + '%'); c.querySelector('.cmp-l').style.opacity = v < 12 ? 0 : 1; c.querySelector('.cmp-r').style.opacity = v > 88 ? 0 : 1; };
+    range.addEventListener('input', () => set(range.value));
+    // dica de uso: a linha desliza uma vez quando a foto aparece
+    if (!reduce) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+      const seq = [50, 28, 72, 50]; let i = 0; const step = () => { if (++i >= seq.length) return; const from = +range.value, to = seq[i], t0 = performance.now();
+        const anim = t => { const k = Math.min(1, (t - t0) / 650), e2 = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e2; range.value = v; set(v); k < 1 ? requestAnimationFrame(anim) : setTimeout(step, 120); };
+        requestAnimationFrame(anim); }; setTimeout(step, 400); }, {threshold:.6}).observe(c);
+  });
 </script>
 </body>
 </html>
