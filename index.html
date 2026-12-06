@@ -7,7 +7,7 @@
 <meta name="description" content="Kelvin Kaio dos Santos: analista de inteligência de mercado e BI. Transformo dados em análises, cenários e recomendações para a liderança." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #0b0f16;
@@ -214,6 +214,106 @@
   @media (max-width: 880px) { body::after { display: none; } }
 
   .proj .shot { width: 100%; height: auto; border-radius: 6px; border: 1px solid rgba(91,155,255,.25); margin: 4px 0 6px; display: block; }
+
+  /* ===== beleza visual: azul-marinho, vidro e Sora (mesma linguagem da K&P) ===== */
+  @font-face { font-family: "Sora"; src: url("fontes/sora.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+  :root { --bg:#050d24; --text:#eef3ff; --soft:#c2cde6; --muted:#9fb0d6; --blue:#5cc8ff; --cyan:#5cc8ff; --amber:#ffc35c; --line:rgba(255,255,255,.12);
+    --ease:cubic-bezier(.23,1,.32,1);
+    --vidro:linear-gradient(in oklch 160deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+    --brilho:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -6px 14px rgba(92,200,255,.08);
+    --sombra:0 16px 36px -12px rgba(0,3,18,.7),0 3px 8px rgba(0,3,18,.35); }
+  body { background:#050d24; }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background: radial-gradient(60% 50% at 10% 5%, oklch(45% .16 255 / .55), transparent 70%),
+                radial-gradient(50% 45% at 95% 25%, oklch(55% .14 220 / .32), transparent 70%),
+                radial-gradient(55% 50% at 40% 100%, oklch(40% .15 275 / .45), transparent 70%),
+                linear-gradient(180deg,#071433,#040a1d); }
+  body::after { background: none; background-image: linear-gradient(rgba(140,190,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,255,.06) 1px,transparent 1px);
+    background-size:56px 56px; z-index:-1; -webkit-mask-image: radial-gradient(ellipse at 50% 0, black 20%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 0, black 20%, transparent 75%); }
+  ::selection { background:#5cc8ff; color:#050d24; }
+  h1, h2, h3, .kpi .big, .proof b, .brand, .cta { font-family:"Sora","Inter Tight",system-ui,sans-serif; }
+  h1 { text-transform:none; font-weight:700; letter-spacing:-.035em; font-size:clamp(40px,5.6vw,68px); line-height:1.04; }
+  h1 .hl { background:none; -webkit-text-fill-color:currentColor; color:var(--cyan); font-weight:800; }
+  h2 { text-transform:none; letter-spacing:-.025em; font-weight:650; font-size:clamp(28px,3.4vw,40px); }
+  h3 { letter-spacing:-.01em; }
+  .brand { color:var(--text); text-shadow:none; letter-spacing:-.01em; }
+  header.top { position:sticky; top:0; z-index:10; margin:0 -24px; padding:16px 24px; background:rgba(5,13,36,.55);
+    -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%); border-bottom:1px solid var(--line); }
+  header.top nav a { font-family:"Inter Tight",system-ui,sans-serif; font-size:14px; font-weight:600; color:var(--soft); }
+  .hud { border-bottom:0; }
+  .dot { animation:none; }
+  section { padding:96px 0 8px; }
+  #historia { padding-top:110px; }
+
+  /* superfícies de vidro, sem cantos de HUD nem halos */
+  .kpi, .step, .proj, .edu div, .channel, .final, .proof div {
+    background:var(--vidro); border:1px solid rgba(255,255,255,.14); border-radius:22px;
+    box-shadow:var(--brilho),var(--sombra); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); }
+  .kpi::before, .step::before, .proj::before, .channel::before, .final::before,
+  .kpi::after, .step::after, .proj::after, .channel::after, .final::after { display:none; }
+  .proj:hover, .step:hover { box-shadow:var(--brilho),var(--sombra); }
+
+  /* botões de vidro líquido */
+  .cta { position:relative; overflow:hidden; border-radius:999px; padding:14px 24px; color:#fff; font-weight:700;
+    background:linear-gradient(in oklch 160deg,rgba(92,200,255,.45),rgba(92,200,255,.12)); border:1px solid rgba(160,220,255,.55);
+    -webkit-backdrop-filter:blur(16px) saturate(180%); backdrop-filter:blur(16px) saturate(180%);
+    box-shadow:var(--brilho),var(--sombra); text-shadow:0 1px 2px rgba(0,10,40,.35); transition:transform 160ms var(--ease); }
+  .cta::after { content:""; position:absolute; inset:0 0 50% 0; background:linear-gradient(rgba(255,255,255,.26),transparent); pointer-events:none; }
+  .cta:hover { background:linear-gradient(in oklch 160deg,rgba(92,200,255,.55),rgba(92,200,255,.18)); box-shadow:var(--brilho),var(--sombra); text-decoration:none; }
+  .cta:active { transform:scale(.97); }
+  .cta.ghost { background:var(--vidro); border-color:rgba(255,255,255,.28); box-shadow:var(--brilho),var(--sombra); }
+  .channel .btns a { border-radius:999px; background:var(--vidro); border-color:rgba(255,255,255,.22); box-shadow:var(--brilho); }
+
+  /* destaque -35% */
+  .kpi { padding:28px; }
+  .kpi .big { background:none; -webkit-text-fill-color:currentColor; color:var(--text); filter:none; font-weight:700; }
+  .kpi .big small { color:var(--amber); -webkit-text-fill-color:var(--amber); }
+  .chart text { font-family:"Inter Tight",system-ui,sans-serif; font-size:12px; fill:var(--muted); }
+  .grade-l line { stroke:rgba(255,255,255,.08); stroke-dasharray:3 5; }
+  .tend { fill:none; stroke:#eef3ff; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; opacity:.85; }
+  .pts circle { fill:#050d24; stroke:#eef3ff; stroke-width:2.5; }
+  .pts .fim { stroke:var(--amber); fill:var(--amber); }
+  @media (prefers-reduced-motion:no-preference) {
+    .barras rect { transform-box:fill-box; transform-origin:bottom; animation:sobe 900ms var(--ease) backwards; animation-delay:calc(var(--i)*110ms + 250ms); }
+    @keyframes sobe { from { transform:scaleY(0); opacity:0; } }
+    .tend { stroke-dasharray:400; stroke-dashoffset:400; animation:traca 1200ms var(--ease) 800ms forwards; }
+    @keyframes traca { to { stroke-dashoffset:0; } }
+    .pts circle { animation:aparece 400ms var(--ease) backwards; animation-delay:1.2s; }
+    @keyframes aparece { from { opacity:0; } }
+    .hero > div:first-child > * { animation:entra 700ms var(--ease) backwards; }
+    .hero > div:first-child > :nth-child(2) { animation-delay:80ms; } .hero > div:first-child > :nth-child(3) { animation-delay:160ms; } .hero > div:first-child > :nth-child(4) { animation-delay:220ms; }
+    @keyframes entra { from { opacity:0; transform:translateY(14px); filter:blur(6px); } }
+  }
+
+  /* números de prova em cartões */
+  .proof { border:0; gap:14px; margin-top:8px; }
+  .proof div, .proof div + div { padding:22px; border-left:1px solid rgba(255,255,255,.14); }
+  .proof b { text-shadow:none; font-weight:700; letter-spacing:-.02em; }
+
+  /* linha do tempo */
+  .timeline { border-left:2px solid rgba(92,200,255,.35); }
+  .job::before { box-shadow:none; background:#050d24; border-color:var(--cyan); }
+  .job.now::before { box-shadow:none; animation:none; background:var(--amber); border-color:var(--amber); }
+
+  /* projetos: imagens do mesmo tamanho e leve zoom no hover */
+  .proj { padding:18px 18px 20px; overflow:hidden; }
+  .proj .shot { aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:14px; border:1px solid rgba(255,255,255,.12); transition:transform 300ms var(--ease); }
+  .proj .kind { color:var(--cyan); }
+  @media (hover:hover) and (pointer:fine) {
+    .proj, .step { transition:transform 200ms var(--ease), border-color 200ms ease; }
+    .proj:hover, .step:hover { transform:translateY(-3px); border-color:rgba(160,220,255,.45); }
+    .proj:hover .shot { transform:scale(1.025); }
+    .cta:hover { transform:translateY(-2px); }
+  }
+  .final { padding:56px; background:linear-gradient(in oklch 165deg,rgba(92,200,255,.18),rgba(255,255,255,.035) 60%); border-color:rgba(92,200,255,.4); }
+  footer { border-top:1px solid var(--line); font-family:"Inter Tight",system-ui,sans-serif; font-size:13px; }
+  html { scrollbar-color:rgba(160,200,255,.35) #050d24; }
+  @media (max-width:880px) { .proof div, .proof div + div { border-left:1px solid rgba(255,255,255,.14); padding-left:22px; } .final { padding:30px; } }
+  @media (max-width:560px) { .proof div + div { border-top:1px solid rgba(255,255,255,.14); } header.top nav a { margin-left:10px; font-size:13px; } }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .kpi,.step,.proj,.edu div,.channel,.final,.proof div,header.top { background:#0c1a40; } }
+  @media (prefers-reduced-motion:reduce) { .cta, .proj, .step, .proj .shot { transition:none; } }
+  @media (max-width:560px) { header.top { padding:10px 24px; gap:6px; } header.top nav { display:flex; width:100%; overflow-x:auto; white-space:nowrap; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent); }
+    header.top nav a:first-child { margin-left:0; } .cta { margin-bottom:12px; } }
 </style>
 </head>
 <body>
@@ -237,7 +337,6 @@
   <!-- 1. O leitor tem um problema: dados demais, decisão de menos -->
   <div class="hero">
     <div>
-      <div class="kicker">Contagem, MG · inteligência de mercado e BI</div>
       <h1>Sua empresa tem dados. <span class="hl">Eu transformo</span> em decisão.</h1>
       <p class="lead">Monto os painéis, as análises e as contas que mostram para a liderança onde agir: market share, carteira de clientes, indicadores e cenários. Trabalho com Power BI, SQL e Python.</p>
       <a class="cta" href="#contato">Vamos conversar →</a>
@@ -249,16 +348,25 @@
       <div class="label">Resultado · SmartStock na JFA</div>
       <div class="big">−35<small>%</small></div>
       <div class="sub">nos gastos com logística, depois que integrei a cotação e a criação de pedidos com as APIs das transportadoras.</div>
-      <svg class="chart" viewBox="0 0 400 150" role="img" aria-label="Gráfico ilustrativo de barras, sem valores reais">
-        <line x1="0" y1="130" x2="400" y2="130" stroke="#213047" />
-        <rect x="30"  y="40" width="60" height="90" fill="#8a95ab" />
-        <rect x="130" y="58" width="60" height="72" fill="#5b9bff" />
-        <rect x="230" y="92" width="60" height="38" fill="#5b9bff" opacity=".6" />
-        <rect x="330" y="104" width="60" height="26" fill="#f2a93b" />
-        <text x="30"  y="146">antes</text>
-        <text x="130" y="146">mês 1</text>
-        <text x="230" y="146">mês 2</text>
-        <text x="330" y="146">mês 3</text>
+      <svg class="chart" viewBox="0 0 400 160" role="img" aria-label="Gráfico ilustrativo de barras, sem valores reais">
+        <defs>
+          <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#3d6bff" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f2a93b" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4dc"/><stop offset="1" stop-color="#6b7896" stop-opacity=".6"/></linearGradient>
+        </defs>
+        <g class="grade-l"><line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="85" x2="400" y2="85"/><line x1="0" y1="130" x2="400" y2="130"/></g>
+        <g class="barras">
+          <rect style="--i:0" x="30"  y="40" width="60" height="90" rx="8" fill="url(#gg)" />
+          <rect style="--i:1" x="130" y="58" width="60" height="72" rx="8" fill="url(#gb)" />
+          <rect style="--i:2" x="230" y="92" width="60" height="38" rx="8" fill="url(#gb)" />
+          <rect style="--i:3" x="330" y="104" width="60" height="26" rx="8" fill="url(#ga)" />
+        </g>
+        <polyline class="tend" points="60,34 160,52 260,86 360,98" />
+        <g class="pts"><circle cx="60" cy="34" r="5"/><circle cx="160" cy="52" r="5"/><circle cx="260" cy="86" r="5"/><circle cx="360" cy="98" r="5" class="fim"/></g>
+        <text x="60"  y="150" text-anchor="middle">antes</text>
+        <text x="160" y="150" text-anchor="middle">mês 1</text>
+        <text x="260" y="150" text-anchor="middle">mês 2</text>
+        <text x="360" y="150" text-anchor="middle">mês 3</text>
       </svg>
       <div class="note">gráfico ilustrativo: as formas representam a tendência, não valores reais</div>
     </div>
@@ -274,7 +382,6 @@
 
   <!-- história: o que me move -->
   <section id="historia">
-    <div class="eyebrow">01 · a história</div>
     <h2>Dado sem pergunta vira planilha. Com pergunta vira decisão.</h2>
     <div class="prose">
       <p>Passei por logística e inteligência de mercado. Em todas, o mesmo gargalo: os números existem, mas ninguém sabe qual deles muda o que a empresa faz na próxima semana.</p>
@@ -284,7 +391,6 @@
 
   <!-- 4. O plano: como trabalho -->
   <section id="plano">
-    <div class="eyebrow">02 · como trabalho</div>
     <h2>Três passos, do dado à ação.</h2>
     <div class="plan">
       <div class="step"><div class="n">passo 1</div><h3>Entender a pergunta</h3><p>Defino o que a decisão precisa responder, quem decide e com que frequência a resposta é usada.</p></div>
@@ -295,7 +401,6 @@
 
   <!-- 5. Experiência: sequência de resultados -->
   <section id="experiencia">
-    <div class="eyebrow">03 · trajetória</div>
     <h2>Onde essas entregas aconteceram.</h2>
     <div class="timeline">
       <div class="job now">
@@ -321,7 +426,6 @@
 
   <!-- 6. Provas: projetos -->
   <section id="projetos">
-    <div class="eyebrow">04 · provas</div>
     <h2>Projetos que mostram o trabalho.</h2>
     <div class="projects">
       <article class="proj">
@@ -347,6 +451,16 @@
       </article>
       <article class="proj">
         <span class="kind">Prospecção · Python</span>
+        <svg class="shot thumb" viewBox="0 0 320 200" role="img" aria-label="Ilustração: planilha de leads por CNAE">
+          <rect width="320" height="200" rx="10" fill="#0b1636"/>
+          <rect x="16" y="16" width="288" height="24" rx="6" fill="#16285a"/>
+          <circle cx="32" cy="28" r="6" fill="#5cc8ff"/><rect x="46" y="23" width="110" height="10" rx="5" fill="#6ea8ff" opacity=".7"/>
+          <g fill="#eef3ff" opacity=".18"><rect x="16" y="52" width="288" height="1"/><rect x="16" y="82" width="288" height="1"/><rect x="16" y="112" width="288" height="1"/><rect x="16" y="142" width="288" height="1"/><rect x="16" y="172" width="288" height="1"/></g>
+          <g><rect x="16" y="60" width="70" height="12" rx="6" fill="#7aa8ff" opacity=".8"/><rect x="100" y="60" width="90" height="12" rx="6" fill="#a3b3d9" opacity=".45"/><rect x="204" y="60" width="64" height="12" rx="6" fill="#4be3a8" opacity=".75"/>
+          <rect x="16" y="90" width="58" height="12" rx="6" fill="#7aa8ff" opacity=".8"/><rect x="100" y="90" width="110" height="12" rx="6" fill="#a3b3d9" opacity=".45"/><rect x="224" y="90" width="44" height="12" rx="6" fill="#ffd25c" opacity=".8"/>
+          <rect x="16" y="120" width="80" height="12" rx="6" fill="#7aa8ff" opacity=".8"/><rect x="110" y="120" width="76" height="12" rx="6" fill="#a3b3d9" opacity=".45"/><rect x="200" y="120" width="68" height="12" rx="6" fill="#4be3a8" opacity=".75"/>
+          <rect x="16" y="150" width="64" height="12" rx="6" fill="#7aa8ff" opacity=".8"/><rect x="94" y="150" width="96" height="12" rx="6" fill="#a3b3d9" opacity=".45"/><rect x="204" y="150" width="52" height="12" rx="6" fill="#ff7fb6" opacity=".75"/></g>
+        </svg>
         <h3>Buscador de leads</h3>
         <p>App local que gera bases de leads por CNAE, com telefone, e-mail e endereço, em planilha tratada.</p>
         <div class="links"><a href="https://github.com/KelvinSantos-pixel/Buscador-de-Leads">código ↗</a></div>
@@ -360,6 +474,16 @@
       </article>
       <article class="proj">
         <span class="kind">Vendas · Web</span>
+        <svg class="shot thumb" viewBox="0 0 320 200" role="img" aria-label="Ilustração: painel de ticket médio com gráfico de linha">
+          <rect width="320" height="200" rx="10" fill="#0b1636"/>
+          <rect x="16" y="16" width="90" height="44" rx="8" fill="#16285a"/><rect x="26" y="26" width="40" height="8" rx="4" fill="#a3b3d9" opacity=".6"/><rect x="26" y="40" width="62" height="12" rx="6" fill="#eef3ff"/>
+          <rect x="115" y="16" width="90" height="44" rx="8" fill="#16285a"/><rect x="125" y="26" width="40" height="8" rx="4" fill="#a3b3d9" opacity=".6"/><rect x="125" y="40" width="50" height="12" rx="6" fill="#5cc8ff"/>
+          <rect x="214" y="16" width="90" height="44" rx="8" fill="#16285a"/><rect x="224" y="26" width="40" height="8" rx="4" fill="#a3b3d9" opacity=".6"/><rect x="224" y="40" width="56" height="12" rx="6" fill="#ffd25c"/>
+          <defs><linearGradient id="ta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff" stop-opacity=".45"/><stop offset="1" stop-color="#5cc8ff" stop-opacity="0"/></linearGradient></defs>
+          <path d="M16 170 L56 150 L96 158 L136 128 L176 134 L216 104 L256 112 L304 80 L304 184 L16 184Z" fill="url(#ta)"/>
+          <polyline points="16,170 56,150 96,158 136,128 176,134 216,104 256,112 304,80" fill="none" stroke="#5cc8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="304" cy="80" r="5" fill="#ffd25c"/>
+        </svg>
         <h3>Painel de ticket médio</h3>
         <p>Painel com filtros, comparações, rankings e gráficos para acompanhar o ticket médio de vendas.</p>
         <div class="private">código privado · uso interno na JFA</div>
@@ -369,7 +493,6 @@
 
   <!-- 7. Conteúdo -->
   <section id="conteudo">
-    <div class="eyebrow">05 · conteúdo</div>
     <h2>Também ensino o que aprendo.</h2>
     <div class="channel">
       <div>
@@ -385,7 +508,6 @@
 
   <!-- 8. Formação -->
   <section id="formacao">
-    <div class="eyebrow">06 · formação</div>
     <h2>Estudo com método.</h2>
     <div class="edu">
       <div><b>Graduação em Cadeia de Suprimentos, Logística e Gestão</b><span>Faculdade Pitágoras · concluída em 2020</span></div>
@@ -400,13 +522,13 @@
   <!-- 9. Chamada final: o convite claro -->
   <section id="contato">
     <div class="final">
-      <div class="eyebrow">07 · próximo passo</div>
       <h2>Tem uma pergunta de negócio que os dados ainda não respondem?</h2>
       <p class="prose" style="margin:0"><span style="color:var(--soft)">Me conte qual decisão está travada. Eu digo, em uma conversa curta, como eu responderia e o que precisaria para isso.</span></p>
       <div class="row">
         <a class="cta" href="mailto:kelvinkaiosantos@gmail.com">kelvinkaiosantos@gmail.com</a>
         <a class="cta ghost" href="https://linkedin.com/in/kelvinkaiosantos">LinkedIn</a>
         <a class="cta ghost" href="https://github.com/KelvinSantos-pixel">GitHub</a>
+      <a class="cta ghost" href="https://kelvinsantos-pixel.github.io/kp-consulting/">K&amp;P Consulting ↗</a>
       </div>
     </div>
   </section>
