@@ -328,6 +328,69 @@
     background:radial-gradient(closest-side, oklch(55% .09 30 / .45), transparent);filter:blur(30px);pointer-events:none}
   .contact .wrap{position:relative}
 
+
+  /* ---- Conversão ---- */
+  .trust{padding:0 0 clamp(40px,6vw,70px)}
+  .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem clamp(1.2rem,3vw,2.2rem);border-radius:var(--r-lg);
+    background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 24px 50px -34px oklch(40% .07 35 / .5)}
+  .trust-row div{display:flex;flex-direction:column;gap:.15rem;padding-left:1rem;border-left:1px solid var(--line)}
+  .trust-row div:first-child{border-left:0;padding-left:0}
+  .trust-row strong{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--rose-deep);line-height:1.1}
+  .trust-row span{font-size:.88rem;color:var(--muted)}
+  .feature{padding-bottom:0}
+  .feature-card{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4rem);align-items:center;border-radius:var(--r-lg);
+    padding:clamp(2rem,5vw,4rem);color:var(--white);background:
+      radial-gradient(60% 90% at 100% 0%, oklch(62% .1 35 / .6), transparent 70%),
+      linear-gradient(in oklch 135deg, oklch(42% .075 30), oklch(30% .05 25))}
+  .feature-card h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:1rem}
+  .feature-card p{opacity:.88;margin-bottom:1.8rem}
+  .feature-card .btn-primary{background:var(--white);color:var(--rose-deep)}
+  .feature-card .btn-primary:hover{background:var(--cream)}
+  .feature-card .btn-primary::before{background:linear-gradient(110deg, transparent 30%, oklch(85% .06 35 / .5) 50%, transparent 70%)}
+  .feature-list{display:grid;gap:1rem}
+  .feature-list li{list-style:none;padding:1rem 1.2rem;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.92rem;opacity:.95}
+  .feature-list b{display:block;font-family:var(--display);font-weight:500;font-size:1.15rem;margin-bottom:.15rem}
+  .sticky-cta{display:none}
+  @media (max-width:960px){
+    .trust-row{grid-template-columns:1fr 1fr;row-gap:1.2rem}
+    .trust-row div:nth-child(3){border-left:0;padding-left:0}
+    .feature-card{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:65;align-items:center;justify-content:space-between;gap:1rem;
+      padding:.55rem .55rem .55rem 1.3rem;border-radius:999px;color:var(--white);font-weight:500;
+      background:linear-gradient(in oklch 120deg, oklch(48% .09 35), oklch(36% .065 27));box-shadow:0 18px 40px -14px oklch(30% .07 30 / .7);
+      transform:translateY(140%);transition:transform var(--t-std) var(--ease)}
+    .sticky-cta b{background:#25d366;border-radius:999px;padding:.6rem 1.1rem;font-weight:600}
+    body.past-hero .sticky-cta{transform:none}
+    body.past-hero .wa-float{opacity:0;pointer-events:none}
+    .wa-float{transition:opacity var(--t-std) var(--ease)}
+    footer{padding-bottom:90px}
+  }
+
+  /* ---- Galeria ---- */
+  .gallery{padding-top:clamp(60px,8vw,100px)}
+  .gallery-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2rem}
+  .gallery-nav{display:flex;gap:.6rem}
+  .gnav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background var(--t-quick) var(--ease),color var(--t-quick) var(--ease)}
+  .gnav:hover{background:var(--rose-deep);color:var(--white)}
+  .gnav svg{width:20px;height:20px}
+  .rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw, calc((100vw - 1180px)/2));
+    padding:0 max(5vw, calc((100vw - 1180px)/2)) 1rem;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)}
+  .rail::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4.6;margin:0;
+    box-shadow:0 30px 50px -34px oklch(35% .08 30 / .7);border:1px solid var(--glass-line)}
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+  .shot:hover img{transform:scale(1.06)}
+  .shot figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:.8rem 1rem;border-radius:18px;font-size:.82rem;color:var(--muted);line-height:1.35;
+    background:color-mix(in oklch, var(--white) 72%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--glass-line)}
+  .shot figcaption b{display:block;font-family:var(--display);font-weight:500;font-size:1.05rem;color:var(--ink)}
+  .gallery-note{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+  .gallery-note a{color:var(--rose-deep);text-decoration:underline}
+  @media (max-width:760px){.gallery-nav{display:none}.shot{flex-basis:72vw}}
   .mini-id{display:none}
   @media (max-width:960px){
     .mini-id{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;padding:.4rem 1rem .4rem .4rem;border-radius:999px;
@@ -406,6 +469,15 @@
   </div>
 </section>
 
+<section class="trust" aria-label="Por que confiar">
+  <div class="wrap trust-row">
+    <div><strong>+14 anos</strong><span>de experiência em estética</span></div>
+    <div><strong>CRBM 21641</strong><span>biomédica com registro ativo</span></div>
+    <div><strong>Especialista</strong><span>em pós-operatório</span></div>
+    <div><strong>1 a 1</strong><span>atendimento individual, com hora marcada</span></div>
+  </div>
+</section>
+
 <!-- QUEM SOU -->
 <section class="about" id="quem-sou">
   <div class="wrap about-grid">
@@ -444,33 +516,48 @@
   </div>
 </section>
 
+<section class="feature">
+  <div class="wrap feature-card glow" data-reveal>
+    <div class="feature-text">
+      <h2>Vai fazer cirurgia plástica? Garanta seu pós-operatório.</h2>
+      <p>Lipo, abdominoplastia ou outra cirurgia: a drenagem certa reduz o inchaço, deixa a recuperação mais confortável e ajuda o resultado da cirurgia. São mais de 14 anos acompanhando pacientes em cada etapa.</p>
+      <a class="btn btn-primary wa-link" href="#" data-msg="Olá, Dra. Val! Vou fazer uma cirurgia plástica e quero agendar meu pós-operatório.">Reservar meu pós-operatório</a>
+    </div>
+    <ul class="feature-list">
+      <li><b>Antes da cirurgia</b>combinamos as sessões com a data marcada</li>
+      <li><b>Logo após a liberação</b>drenagem linfática específica para o pós</li>
+      <li><b>Até a alta</b>acompanhamento da evolução e cuidado com cicatrizes</li>
+    </ul>
+  </div>
+</section>
+
 <!-- TRATAMENTOS -->
 <section id="tratamentos">
   <div class="wrap">
     <div class="treat-head" data-reveal>
       <div><h2>O que eu faço por você</h2></div>
-      <p>A indicação final sempre vem depois da avaliação. Toque em “Perguntar” para falar direto comigo.</p>
+      <p>A indicação final sempre vem depois da avaliação. Toque em “Quero agendar” para falar direto comigo.</p>
     </div>
     <div class="treat">
       <div class="treat-row" data-reveal>
         <h3>Toxina botulínica<small>Botox</small></h3>
         <p>Suaviza as linhas de expressão da testa, da glabela e ao redor dos olhos, com resultado leve que preserva a sua expressão.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre botox.">Perguntar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre botox.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Preenchimento labial<small>Ácido hialurônico</small></h3>
         <p>Contorno, hidratação e volume na medida certa para o seu rosto, sempre buscando um resultado natural.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre preenchimento labial.">Perguntar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre preenchimento labial.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Drenagem linfática<small>DLM</small></h3>
         <p>Movimentos suaves e ritmados que reduzem inchaço e retenção de líquidos, com sensação de leveza logo na primeira sessão.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre drenagem linfática.">Perguntar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre drenagem linfática.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Pós-operatório<small>Cirurgia plástica</small></h3>
         <p>Acompanhamento na recuperação após lipo, abdominoplastia e outras cirurgias, para diminuir edema e ajudar na cicatrização.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Estou em pós-operatório e quero saber sobre o acompanhamento.">Perguntar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Estou em pós-operatório e quero saber sobre o acompanhamento.">Quero agendar</a>
       </div>
     </div>
     <div class="also glow" data-reveal>
@@ -481,6 +568,22 @@
       <p class="treat-more">Não achou o que procura? <a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber se você faz um procedimento.">Pergunte pelo WhatsApp</a>.</p>
     </div>
   </div>
+</section>
+
+<section class="gallery" aria-label="Galeria de tratamentos">
+  <div class="wrap gallery-head" data-reveal>
+    <h2>O cuidado em cada detalhe</h2>
+    <div class="gallery-nav"><button class="gnav" data-dir="-1" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></button><button class="gnav" data-dir="1" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Fotos de tratamentos, role para o lado">
+      <figure class="shot"><img src="galeria/led-azul.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia azul, controle da acne"><figcaption><b>LEDterapia azul</b>controle da acne</figcaption></figure>
+      <figure class="shot"><img src="galeria/alta-frequencia.jpg" width="600" height="1067" loading="lazy" alt="Alta frequência, ação calmante e antisséptica"><figcaption><b>Alta frequência</b>ação calmante e antisséptica</figcaption></figure>
+      <figure class="shot"><img src="galeria/val-espaco.jpg" width="600" height="1067" loading="lazy" alt="Dra. Val no consultório, atendimento individual"><figcaption><b>Dra. Val no consultório</b>atendimento individual</figcaption></figure>
+      <figure class="shot"><img src="galeria/microagulhamento.jpg" width="600" height="1067" loading="lazy" alt="Microagulhamento, estímulo de colágeno"><figcaption><b>Microagulhamento</b>estímulo de colágeno</figcaption></figure>
+      <figure class="shot"><img src="galeria/led-vermelho.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia vermelha, pele revitalizada"><figcaption><b>LEDterapia vermelha</b>pele revitalizada</figcaption></figure>
+      <figure class="shot"><img src="galeria/ventosaterapia.jpg" width="600" height="1067" loading="lazy" alt="Ventosaterapia, circulação e relaxamento"><figcaption><b>Ventosaterapia</b>circulação e relaxamento</figcaption></figure>
+  </div>
+  <p class="wrap gallery-note">Fotos do Instagram <a href="https://www.instagram.com/valantoniazzi.estetica/" target="_blank" rel="noopener">@valantoniazzi.estetica</a></p>
 </section>
 
 <!-- COMO FUNCIONA -->
@@ -552,6 +655,7 @@
   </div>
 </footer>
 
+<a class="sticky-cta wa-link" href="#" data-msg="Olá, Dra. Val! Vim pelo site e quero agendar uma avaliação."><span>Agende sua avaliação</span><b>WhatsApp</b></a>
 <a class="wa-float wa-link" href="#"  aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
 </a>
@@ -597,6 +701,10 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
   document.getElementById('y').textContent = new Date().getFullYear();
+  const rail = document.querySelector('.rail');
+  document.querySelectorAll('.gnav').forEach(b => b.addEventListener('click', () => rail.scrollBy({left: +b.dataset.dir * rail.querySelector('.shot').offsetWidth * 1.05, behavior: reduce ? 'auto' : 'smooth'})));
+  const heroEl = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => document.body.classList.toggle('past-hero', !e.isIntersecting), {rootMargin:'-40% 0px 0px 0px'}).observe(heroEl);
   const header = document.querySelector('header');
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 30);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
