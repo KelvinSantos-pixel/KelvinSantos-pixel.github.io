@@ -542,6 +542,33 @@
   .catalog[open] > summary{margin-bottom:1.4rem}
   .catalog-count{font-family:var(--text);font-size:.8rem;font-weight:600;color:var(--white);background:var(--rose-deep);border-radius:999px;padding:.2rem .6rem}
   .results{padding-top:clamp(40px,6vw,70px)}
+
+  /* ---- Qual tratamento é para você ---- */
+  .finder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .finder-intro p{color:var(--muted);margin-top:1rem}
+  .finder-card{padding:clamp(1.6rem,3.5vw,2.6rem);border-radius:var(--r-lg);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-line);box-shadow:0 30px 60px -40px oklch(35% .08 30 / .6);min-height:300px;display:flex;flex-direction:column}
+  .fq-label,.fr-title{font-family:var(--display);font-size:1.35rem;margin-bottom:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+  .chip{font:inherit;font-size:.95rem;padding:.75rem 1.2rem;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;transition:background var(--t-quick) var(--ease),color var(--t-quick) var(--ease),border-color var(--t-quick) var(--ease),transform var(--t-quick) var(--ease)}
+  .chip:hover{border-color:var(--rose);color:var(--rose-deep)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--white)}
+  .fq:not([hidden]),.fresult:not([hidden]){animation:fadeRise var(--t-std) var(--ease)}
+  .fr-list{display:grid;gap:.6rem;margin-bottom:1rem}
+  .fr-list li{list-style:none;padding:.9rem 1.1rem;border-radius:18px;background:var(--white);border:1px solid var(--line)}
+  .fr-list b{display:block;font-family:var(--display);font-weight:500;font-size:1.12rem}
+  .fr-list span{font-size:.9rem;color:var(--muted)}
+  .fr-note{font-size:.85rem;color:var(--muted)}
+  .posop-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .posop-fields label{display:grid;gap:.4rem;font-size:.85rem;color:var(--muted)}
+  .posop-fields select,.posop-fields input{font:inherit;font-size:1rem;color:var(--ink);padding:.75rem 1rem;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--white)}
+  .posop-fields select:focus-visible,.posop-fields input:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px}
+  .po-info{margin-top:1rem;font-size:.95rem;color:var(--rose-deep);min-height:1.5em}
+  .po-info b{font-family:var(--display);font-size:1.4rem;font-weight:500}
+  .finder-actions{display:flex;gap:.8rem;margin-top:auto;padding-top:1.4rem;flex-wrap:wrap}
+  .finder-actions [hidden]{display:none}
+  @media (max-width:960px){.finder-grid{grid-template-columns:1fr}}
+  @media (max-width:520px){.posop-fields{grid-template-columns:1fr}}
   .mini-id{display:none}
   @media (max-width:960px){
     .mini-id{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;padding:.4rem 1rem .4rem .4rem;border-radius:999px;
@@ -599,6 +626,7 @@
       <a href="#quem-sou">Dra. Val</a>
       <a href="#resultados">Resultados</a>
       <a href="#tratamentos">Tratamentos</a>
+      <a href="#descubra">Descubra</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
       <a class="btn btn-primary wa-link" href="#" >Agendar</a>
@@ -683,6 +711,51 @@
       </figure>
     </div>
     <p class="ba-note">Os resultados variam de pessoa para pessoa e dependem da avaliação, do protocolo e dos cuidados em casa.</p>
+  </div>
+</section>
+
+<section class="finder" id="descubra">
+  <div class="wrap finder-grid">
+    <div class="finder-intro" data-reveal>
+      <h2>Qual tratamento é para você?</h2>
+      <p>Responda duas perguntas rápidas e veja o que pode ser indicado. A Dra. Val confirma na avaliação.</p>
+    </div>
+    <div class="finder-card glow" data-reveal>
+      <div class="fq" data-step="1">
+        <p class="fq-label" id="fq1">1. O que você quer cuidar?</p>
+        <div class="chips" role="group" aria-labelledby="fq1">
+          <button type="button" class="chip" data-area="rosto">Rosto</button>
+          <button type="button" class="chip" data-area="labios">Lábios</button>
+          <button type="button" class="chip" data-area="corpo">Corpo</button>
+          <button type="button" class="chip" data-area="posop">Vou operar / pós-operatório</button>
+        </div>
+      </div>
+      <div class="fq" data-step="2" hidden>
+        <p class="fq-label" id="fq2">2. O que mais te incomoda?</p>
+        <div class="chips" role="group" aria-labelledby="fq2"></div>
+      </div>
+      <div class="fq posop" data-step="posop" hidden>
+        <p class="fq-label">2. Conte sobre a sua cirurgia</p>
+        <div class="posop-fields">
+          <label>Cirurgia
+            <select class="po-tipo"><option>Lipoaspiração</option><option>Abdominoplastia</option><option>Lipo e abdominoplastia</option><option>Mamoplastia</option><option>Outra cirurgia</option></select>
+          </label>
+          <label>Data da cirurgia
+            <input class="po-data" type="date">
+          </label>
+        </div>
+        <p class="po-info" aria-live="polite"></p>
+      </div>
+      <div class="fresult" hidden aria-live="polite">
+        <p class="fr-title">Pode ser indicado para você:</p>
+        <ul class="fr-list"></ul>
+        <p class="fr-note">A indicação final vem na avaliação, de acordo com a sua pele e o seu histórico.</p>
+      </div>
+      <div class="finder-actions">
+        <button type="button" class="btn btn-line f-back" hidden>Voltar</button>
+        <a class="btn btn-primary f-go" href="#" target="_blank" rel="noopener" hidden>Enviar para a Dra. Val</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1119,6 +1192,64 @@
     };
     new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }, {threshold:.6}).observe(c);
   });
+
+  // ---- Qual tratamento é para você ----
+  (() => {
+    const card = document.querySelector('.finder-card'); if (!card) return;
+    const Q2 = {
+      rosto: {t:'do rosto', ops:{
+        'Linhas de expressão':[['Botox (toxina botulínica)','suaviza rugas da testa, entre as sobrancelhas e ao redor dos olhos']],
+        'Flacidez e contorno':[['Fios de PDO / fio liso','efeito lifting sem cortes'],['Bioestimulador de colágeno','firmeza que aumenta com o tempo']],
+        'Manchas, poros ou acne':[['Microagulhamento e PDRN','textura, poros e marcas'],['Tratamento de melasma','manchas'],['LEDterapia','controle da acne']],
+        'Pele sem viço':[['Skinbooster','hidratação profunda e brilho'],['Limpeza de pele profunda','pele renovada']]}},
+      labios: {t:'dos lábios', ops:{
+        'Mais volume':[['Preenchimento labial','volume na medida, com resultado natural']],
+        'Contorno e desenho':[['Contorno e desenho labial','lábios mais definidos']],
+        'Lábios ressecados':[['Hidratação labial profunda','maciez e cor']]}},
+      corpo: {t:'do corpo', ops:{
+        'Inchaço e retenção':[['Drenagem linfática','leveza e menos inchaço']],
+        'Flacidez':[['Radiofrequência e ultrassom','firmeza da pele'],['Bioestimulador de colágeno','estímulo de colágeno']],
+        'Tensão e cansaço':[['Ventosaterapia','circulação e relaxamento'],['Drenagem linfática','sensação de leveza']]}}
+    };
+    const step1 = card.querySelector('[data-step="1"]'), step2 = card.querySelector('[data-step="2"]'), stepPo = card.querySelector('[data-step="posop"]');
+    const result = card.querySelector('.fresult'), list = card.querySelector('.fr-list'), back = card.querySelector('.f-back'), go = card.querySelector('.f-go');
+    const poTipo = card.querySelector('.po-tipo'), poData = card.querySelector('.po-data'), poInfo = card.querySelector('.po-info');
+    const waUrl = msg => `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(msg)}`;
+    let area = null;
+    const show = (...els) => [step1, step2, stepPo, result].forEach(e => e.hidden = !els.includes(e));
+    const press = (group, btn) => group.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn));
+    step1.querySelectorAll('.chip').forEach(b => { b.setAttribute('aria-pressed','false'); b.addEventListener('click', () => {
+      press(step1, b); area = b.dataset.area; back.hidden = false;
+      if (area === 'posop') { show(stepPo); updPo(); return; }
+      const g = step2.querySelector('.chips'); g.innerHTML = '';
+      Object.keys(Q2[area].ops).forEach(k => { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = k; c.setAttribute('aria-pressed','false');
+        c.addEventListener('click', () => { press(g, c); const recs = Q2[area].ops[k];
+          list.innerHTML = recs.map(([n,d]) => `<li><b>${n}</b><span>${d}</span></li>`).join('');
+          show(step2, result); go.hidden = false; go.textContent = 'Quero agendar uma avaliação';
+          go.href = waUrl(`Olá, Dra. Val! Fiz o teste no site. Quero cuidar ${Q2[area].t} e o que mais me incomoda é: ${k.toLowerCase()}. Me indicou: ${recs.map(r => r[0]).join(', ')}. Quero agendar uma avaliação.`);
+          result.scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'}); });
+        g.appendChild(c); });
+      show(step2); go.hidden = true;
+      step2.querySelector('.chip').focus({preventScroll:true});
+    }); });
+    const fmt = d => d.toLocaleDateString('pt-BR', {day:'2-digit', month:'long'});
+    const updPo = () => {
+      go.hidden = false; go.textContent = 'Reservar meu pós-operatório';
+      let msg = `Olá, Dra. Val! Vou fazer ${poTipo.value.toLowerCase()}`;
+      if (poData.value) {
+        const d = new Date(poData.value + 'T12:00'), hoje = new Date(); hoje.setHours(12,0,0,0);
+        const dias = Math.round((d - hoje) / 864e5);
+        poInfo.innerHTML = dias > 1 ? `Faltam <b>${dias} dias</b> para a sua cirurgia. Reserve agora as sessões de pós-operatório.`
+          : dias === 1 ? 'Sua cirurgia é <b>amanhã</b>. Fale com a Dra. Val hoje para reservar o pós.'
+          : dias === 0 ? 'Sua cirurgia é <b>hoje</b>. Fale com a Dra. Val para combinar o início do pós.'
+          : `Sua cirurgia foi há <b>${-dias} dias</b>. Fale com a Dra. Val para começar ou continuar o pós.`;
+        msg += ` no dia ${fmt(d)}`;
+      } else poInfo.textContent = 'Escolha a data para ver quantos dias faltam.';
+      go.href = waUrl(msg + ' e quero reservar meu pós-operatório.');
+    };
+    poTipo.addEventListener('change', updPo); poData.addEventListener('input', updPo);
+    back.addEventListener('click', () => { show(step1); back.hidden = true; go.hidden = true; area = null; press(step1, null); step1.querySelector('.chip').focus({preventScroll:true}); });
+  })();
 </script>
 </body>
 </html>
