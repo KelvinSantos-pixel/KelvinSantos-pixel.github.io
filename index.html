@@ -327,6 +327,22 @@
     .barra-zap svg { width:20px; height:20px; fill:#fff; }
     footer { padding-bottom:100px; }
   }
+
+  /* contadores e gráficos que se movem quando aparecem */
+  .conta { font-variant-numeric:tabular-nums; }
+  @media (prefers-reduced-motion:no-preference) {
+    .js .kpi .barras rect { animation:none; transform:scaleY(0); transition:transform 900ms var(--ease); transition-delay:calc(var(--i)*110ms); transform-box:fill-box; transform-origin:bottom; }
+    .js .kpi.viva .barras rect { transform:none; }
+    .js .kpi .tend { animation:none; transition:stroke-dashoffset 1200ms var(--ease) 600ms; }
+    .js .kpi.viva .tend { stroke-dashoffset:0; }
+    .js .anima polyline, .js .anima path { stroke-dasharray:600; stroke-dashoffset:600; transition:stroke-dashoffset 1400ms var(--ease), opacity 800ms ease; }
+    .js .anima path { stroke-dasharray:none; opacity:0; }
+    .js .anima.viva polyline { stroke-dashoffset:0; } .js .anima.viva path { opacity:1; }
+    .js .anima g rect { transform:scaleX(0); transform-box:fill-box; transform-origin:left; transition:transform 700ms var(--ease); }
+    .js .anima g rect:nth-child(3n+2) { transition-delay:120ms; } .js .anima g rect:nth-child(3n) { transition-delay:240ms; }
+    .js .anima.viva g rect { transform:none; }
+    .js .anima > g:first-of-type rect { transform:none; }
+  }
 </style>
 </head>
 <body>
@@ -360,7 +376,7 @@
     <!-- 2. A prova: um resultado concreto -->
     <div class="kpi" aria-label="Resultado do SmartStock">
       <div class="label">Resultado · SmartStock na JFA</div>
-      <div class="big">−35<small>%</small></div>
+      <div class="big"><span class="conta" data-para="-35" data-sinal="−">−35</span><small>%</small></div>
       <div class="sub">nos gastos com logística, depois que integrei a cotação e a criação de pedidos com as APIs das transportadoras.</div>
       <svg class="chart" viewBox="0 0 400 160" role="img" aria-label="Gráfico ilustrativo de barras, sem valores reais">
         <defs>
@@ -388,8 +404,8 @@
 
   <!-- 3. O guia: credenciais curtas -->
   <div class="proof">
-    <div><b>3+</b><span>anos em BI, dados e inteligência de mercado</span></div>
-    <div><b>3</b><span>empresas em BI, dados e inteligência de mercado</span></div>
+    <div><b><span class="conta" data-para="3">3</span>+</b><span>anos em BI, dados e inteligência de mercado</span></div>
+    <div><b><span class="conta" data-para="3">3</span></b><span>empresas em BI, dados e inteligência de mercado</span></div>
     <div><b>Power BI</b><span>BIs estratégicos, inclusive em plataforma web SaaS</span></div>
     <div><b>A/B</b><span>testes com rigor estatístico e leitura de cenários</span></div>
   </div>
@@ -465,7 +481,7 @@
       </article>
       <article class="proj">
         <span class="kind">Prospecção · Python</span>
-        <svg class="shot thumb" viewBox="0 0 320 200" role="img" aria-label="Ilustração: planilha de leads por CNAE">
+        <svg class="shot thumb anima" viewBox="0 0 320 200" role="img" aria-label="Ilustração: planilha de leads por CNAE">
           <rect width="320" height="200" rx="10" fill="#0b1636"/>
           <rect x="16" y="16" width="288" height="24" rx="6" fill="#16285a"/>
           <circle cx="32" cy="28" r="6" fill="#5cc8ff"/><rect x="46" y="23" width="110" height="10" rx="5" fill="#6ea8ff" opacity=".7"/>
@@ -488,7 +504,7 @@
       </article>
       <article class="proj">
         <span class="kind">Vendas · Web</span>
-        <svg class="shot thumb" viewBox="0 0 320 200" role="img" aria-label="Ilustração: painel de ticket médio com gráfico de linha">
+        <svg class="shot thumb anima" viewBox="0 0 320 200" role="img" aria-label="Ilustração: painel de ticket médio com gráfico de linha">
           <rect width="320" height="200" rx="10" fill="#0b1636"/>
           <rect x="16" y="16" width="90" height="44" rx="8" fill="#16285a"/><rect x="26" y="26" width="40" height="8" rx="4" fill="#a3b3d9" opacity=".6"/><rect x="26" y="40" width="62" height="12" rx="6" fill="#eef3ff"/>
           <rect x="115" y="16" width="90" height="44" rx="8" fill="#16285a"/><rect x="125" y="26" width="40" height="8" rx="4" fill="#a3b3d9" opacity=".6"/><rect x="125" y="40" width="50" height="12" rx="6" fill="#5cc8ff"/>
@@ -554,5 +570,30 @@
   </footer>
 </div>
 <div class="barra-zap"><span>Fale comigo</span><a href="https://wa.me/5531989176050?text=Ol%C3%A1%20Kelvin!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43zm8.02-17.45A11.27 11.27 0 0 0 12.05.73C5.8.73.72 5.8.72 12.05c0 2 .52 3.95 1.52 5.66L.62 23.6l6.02-1.58a11.3 11.3 0 0 0 5.41 1.38h.01c6.24 0 11.32-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01z"/></svg>WhatsApp</a></div>
+<script>
+(() => {
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduz || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js");
+  const contar = el => {
+    const alvo = +el.dataset.para, sinal = el.dataset.sinal || "", ini = performance.now(), dur = 1400;
+    const passo = t => {
+      const k = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - k, 4);
+      const v = Math.round(Math.abs(alvo) * e);
+      el.textContent = (alvo < 0 ? sinal : "") + v;
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    el.textContent = (alvo < 0 ? sinal : "") + 0;
+    requestAnimationFrame(passo);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.classList.contains("conta")) contar(el); else el.classList.add("viva");
+    io.unobserve(el);
+  }), {threshold: .35});
+  document.querySelectorAll(".conta, .kpi, .anima").forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>
