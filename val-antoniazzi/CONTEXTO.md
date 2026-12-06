@@ -25,5 +25,11 @@ Do site antigo (esteticavalantoniazzi.vercel.app): "+500 pacientes", "4,9 de sat
 - `midia/`: vídeos e fotos do site antigo, já comprimidos.
 - `fonts/`: Fraunces e Figtree hospedadas aqui (não usar Google Fonts).
 
+## Estado em 06/12/2026 (12h)
+Ordem: topo com o nome dela, confiança, resultados (comparador), teste "Qual tratamento é para você?" e planejador de pós,
+tratamentos, oferta de pós, fios de PDO, avaliações, sobre (vídeo), vitrine, como funciona, por que biomédica, dúvidas, contato.
+Cores: rosê da marca + azul-marinho só nos detalhes; brilho de fundo bem fraco (pedido da Emanuelly).
+A confirmar com a Val: textos dos benefícios na vitrine e sugestões do teste de tratamento.
+
 ## Regras de publicação
 Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.
