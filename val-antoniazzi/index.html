@@ -13,7 +13,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23a8705f'/><text x='32' y='43' font-family='Georgia' font-size='30' fill='white' text-anchor='middle' font-style='italic'>V</text></svg>">
 <link rel="preload" href="fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  document.documentElement.classList.add('js');
+  // sempre abrir no início: ignora #seção do link e a posição salva pelo navegador
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const toTop = () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; };
+  addEventListener('DOMContentLoaded', toTop); addEventListener('load', toTop);
+  addEventListener('pageshow', e => { if (e.persisted) toTop(); });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
