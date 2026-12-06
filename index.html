@@ -343,6 +343,13 @@
     .js .anima.viva g rect { transform:none; }
     .js .anima > g:first-of-type rect { transform:none; }
   }
+
+  @media (prefers-reduced-motion:no-preference) {
+    .js .kpi.viva .barras rect { animation:respira 3.2s ease-in-out 1.4s infinite; animation-delay:calc(var(--i)*.35s + 1.4s); }
+    @keyframes respira { 0%,100% { transform:scaleY(1); } 50% { transform:scaleY(.93); } }
+    .pts .fim { animation:pisca-pt 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+    @keyframes pisca-pt { 50% { transform:scale(1.5); opacity:.6; } }
+  }
 </style>
 </head>
 <body>
@@ -593,6 +600,34 @@
     io.unobserve(el);
   }), {threshold: .35});
   document.querySelectorAll(".conta, .kpi, .anima").forEach(el => io.observe(el));
+
+  /* movimento contínuo: replay a cada poucos segundos, só enquanto está na tela */
+  const visiveis = new Set();
+  const olho = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)), {threshold: .2});
+  const ciclo = (el, cada, fn) => { olho.observe(el); setInterval(() => { if (visiveis.has(el) && !document.hidden) fn(el); }, cada); };
+  const replay = el => { el.classList.remove("viva"); void el.getBoundingClientRect(); setTimeout(() => el.classList.add("viva"), 450); };
+  const kpi = document.querySelector(".kpi");
+  if (kpi) ciclo(kpi, 7000, el => { replay(el); const c = el.querySelector(".conta"); if (c) setTimeout(() => contar(c), 450); });
+  document.querySelectorAll(".anima").forEach((el, i) => ciclo(el, 6000 + i * 900, replay));
+  document.querySelectorAll(".proof .conta").forEach(el => ciclo(el, 9000, contar));
+  /* a linha do ticket médio "respira" como dado ao vivo */
+  const linha = document.querySelector(".anima polyline");
+  if (linha) {
+    const base = linha.getAttribute("points").split(" ").map(p => p.split(",").map(Number));
+    let t = 0;
+    const vivo = () => {
+      if (visiveis.has(linha.ownerSVGElement) && !document.hidden) {
+        t += .02;
+        const pts = base.map(([x, y], i) => [x, y + Math.sin(t * 2 + i * .9) * 6]);
+        linha.setAttribute("points", pts.map(p => p.join(",")).join(" "));
+        const area = linha.previousElementSibling;
+        if (area && area.tagName === "path") area.setAttribute("d", "M" + pts.map(p => p.join(" ")).join(" L") + " L304 184 L16 184Z");
+        const pt = linha.nextElementSibling; if (pt) pt.setAttribute("cy", pts[pts.length - 1][1]);
+      }
+      requestAnimationFrame(vivo);
+    };
+    requestAnimationFrame(vivo);
+  }
 })();
 </script>
 </body>
