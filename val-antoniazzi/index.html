@@ -526,7 +526,22 @@
     .arch-frame .tag{left:-4%}
     .career .seal{right:8px;width:96px;height:96px}
   }
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}.js .hero h1 .ln > span{transform:none}.js .hero .lead,.js .hero .hero-cta,.js .hero .specialties{opacity:1}}
+  /* movimento reduzido no sistema: mantém a abertura e a beleza com luz e opacidade, sem deslocamentos grandes */
+  @keyframes softIn{from{opacity:0}to{opacity:1}}
+  @keyframes softHalo{from{opacity:.7}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    body::before,.hero::before{animation:none}
+    .js .hero h1 .ln > span{transform:none;opacity:0;animation:softIn 1s var(--ease) forwards}
+    .js .hero h1 .ln:nth-child(1) > span{animation-delay:.25s}
+    .js .hero h1 .ln:nth-child(2) > span{animation-delay:.4s}
+    .js .hero h1 .ln:nth-child(3) > span{animation-delay:.55s}
+    .js .hero .lead,.js .hero .hero-cta,.js .hero .specialties{animation-name:softIn}
+    .arch-photo img{animation:softIn 1.2s var(--ease) .1s both}
+    .hero-art .tag{animation:softIn .8s var(--ease) .9s both}
+    .hero-art .arch-frame::before,.band::before{animation:softHalo 7s ease-in-out infinite alternate}
+    .js [data-reveal]{transform:none;transition:opacity .8s var(--ease)}
+    .treat-row:hover h3,.shot:hover img{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -906,12 +921,12 @@
   const measure = () => { setW = track.children[originals.length].offsetLeft - track.children[0].offsetLeft; };
   const wrap = () => { if (setW) { while (pos >= setW) pos -= setW; while (pos < 0) pos += setW; } };
   measure(); addEventListener('resize', measure); addEventListener('load', measure);
-  const speed = () => innerWidth < 760 ? 70 : 90;
+  const speed = () => (innerWidth < 760 ? 70 : 90) * (reduce ? .5 : 1);
   const vitrineFrame = t => {
     const dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t;
     // se a rolagem mudou por fora (dedo, trackpad), segue a pessoa e retoma logo depois
     if (!drag && Math.abs(rail.scrollLeft - setLeft) > 2) { pos = rail.scrollLeft; wrap(); if (pos !== rail.scrollLeft) rail.scrollLeft = pos; setLeft = rail.scrollLeft; userScroll(400); }
-    if (!reduce && visible && !document.hidden && !drag && performance.now() > userUntil) {
+    if (visible && !document.hidden && !drag && performance.now() > userUntil) {
       pos += speed() * dt; wrap(); rail.scrollLeft = pos; setLeft = rail.scrollLeft;
     }
     requestAnimationFrame(vitrineFrame);
@@ -977,7 +992,7 @@
   });
   // vídeo dos fios: só roda quando está na tela
   const pdoV = document.querySelector('.pdo-media video');
-  if (pdoV) { if (reduce) pdoV.removeAttribute('autoplay'); new IntersectionObserver(([e]) => { if (reduce) return; e.isIntersecting ? pdoV.play().catch(()=>{}) : pdoV.pause(); }, {threshold:.25}).observe(pdoV); }
+  if (pdoV) { new IntersectionObserver(([e]) => { e.isIntersecting ? pdoV.play().catch(()=>{}) : pdoV.pause(); }, {threshold:.25}).observe(pdoV); }
 </script>
 </body>
 </html>
