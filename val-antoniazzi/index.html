@@ -717,10 +717,10 @@
   document.querySelectorAll('.gnav').forEach(b => b.addEventListener('click', () => { step(+b.dataset.dir); restart(); }));
   let timer = null, paused = false, visible = false;
   const tick = () => { if (!paused && visible && !document.hidden) step(1); };
-  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(tick, 3200); };
+  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(tick, 1800); };
   ['pointerenter','focusin','touchstart'].forEach(ev => rail.addEventListener(ev, () => paused = true, {passive:true}));
   ['pointerleave','focusout'].forEach(ev => rail.addEventListener(ev, () => paused = false));
-  rail.addEventListener('touchend', () => setTimeout(() => paused = false, 4000), {passive:true});
+  rail.addEventListener('touchend', () => setTimeout(() => paused = false, 2500), {passive:true});
   new IntersectionObserver(([e]) => visible = e.isIntersecting, {threshold:.3}).observe(rail);
   restart();
   const heroEl = document.querySelector('.hero');
