@@ -1292,6 +1292,12 @@
     const f = document.createElement('iframe'); f.title = 'Mapa do consultório da Dra. Val Antoniazzi'; f.src = b.dataset.src; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     const m = b.closest('.map'); m.appendChild(f); m.classList.add('loaded');
   }));
+
+  // "Voltar ao topo" e logo: o cabeçalho é fixo, então rolar até ele não funciona; rola a página até o início
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+    history.replaceState(null, '', location.pathname + location.search);
+  }));
 </script>
 </body>
 </html>
