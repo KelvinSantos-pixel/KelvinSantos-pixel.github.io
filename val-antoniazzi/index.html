@@ -47,7 +47,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:var(--text);font-weight:400;font-size:17px;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   ::selection{background:var(--blush);color:var(--rose-deep)}
   html{scrollbar-color:var(--blush) var(--cream);caret-color:var(--rose)}
   a{text-underline-offset:.2em}
@@ -424,6 +424,79 @@
     .pm-img{max-height:55dvh;object-position:50% 25%}
     .pm-body{padding:1.4rem 1.4rem 1.6rem}
   }
+
+  /* ---- Conteúdo do site oficial ---- */
+  .stars{display:inline-flex;gap:2px;color:oklch(72% .14 70);vertical-align:middle}
+  .stars svg{width:15px;height:15px}
+  .stars-line{display:flex;align-items:center;gap:.5rem}
+  .trust-row a{color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
+  .about-grid{align-items:start}
+  .vcard{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1;box-shadow:0 40px 70px -40px oklch(35% .08 30 / .7);border:1px solid var(--glass-line)}
+  .vplayer{width:100%;height:100%;object-fit:cover;display:block;background:var(--sand)}
+  .vplay{position:absolute;inset:0;border:0;background:linear-gradient(to top, oklch(25% .04 30 / .55), transparent 45%);cursor:pointer;display:flex;align-items:flex-end;padding:1.2rem;text-align:left;color:var(--white)}
+  .vplay-ic{width:64px;height:64px;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;color:var(--rose-deep);margin-right:1rem;flex-shrink:0;transition:transform var(--t-std) var(--ease-out)}
+  .vplay:hover .vplay-ic{transform:scale(1.08)}
+  .vplay-ic svg{width:26px;height:26px;margin-left:3px}
+  .vplay-txt{font-size:.9rem;line-height:1.3;opacity:.95}
+  .vplay-txt b{display:block;font-family:var(--display);font-weight:500;font-size:1.4rem}
+  .vcard.playing .vplay{display:none}
+  .about .career{margin-top:2rem}
+  .catalog{margin-top:3rem;padding:clamp(1.6rem,3vw,2.4rem);border-radius:var(--r-lg);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--glass-line)}
+  .catalog-title{font-size:1.6rem;margin-bottom:1.4rem}
+  .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem}
+  .cgroup h4{font-family:var(--text);font-weight:600;font-size:.82rem;letter-spacing:.04em;color:var(--rose-deep);margin-bottom:.6rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .cgroup ul{display:grid;gap:.15rem}
+  .cgroup li{list-style:none}
+  .cgroup a{display:flex;justify-content:space-between;align-items:center;padding:.45rem .2rem;border-radius:10px;color:var(--ink);transition:color var(--t-quick) var(--ease),padding var(--t-quick) var(--ease)}
+  .cgroup a::after{content:"";width:7px;height:7px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);opacity:0;transition:opacity var(--t-quick) var(--ease)}
+  .cgroup a:hover{color:var(--rose-deep);padding-left:.5rem}
+  .cgroup a:hover::after{opacity:1}
+  .catalog .treat-more{margin-top:1.4rem}
+  .pdo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .pdo-media{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1;box-shadow:0 40px 70px -40px oklch(35% .08 30 / .7)}
+  .pdo-media video{width:100%;height:100%;object-fit:cover;display:block}
+  .pdo-text h2{margin-bottom:1rem}
+  .pdo-text p{color:var(--muted)}
+  .pdo-list{margin:1.4rem 0 2rem;display:grid;gap:.7rem}
+  .pdo-list li{list-style:none;display:flex;gap:.7rem;align-items:baseline}
+  .pdo-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose);flex-shrink:0;transform:translateY(-1px)}
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .ba{margin:0;border-radius:24px;overflow:hidden;background:var(--white);border:1px solid var(--glass-line);box-shadow:0 30px 50px -36px oklch(35% .08 30 / .6)}
+  .ba img{width:100%;aspect-ratio:900/562;object-fit:cover}
+  .ba figcaption{padding:1rem 1.2rem 1.2rem;font-size:.9rem;color:var(--muted)}
+  .ba figcaption b{display:block;font-family:var(--display);font-weight:500;font-size:1.15rem;color:var(--ink)}
+  .ba-note{margin-top:1.2rem;font-size:.85rem;color:var(--muted)}
+  .reviews .treat-head{align-items:center}
+  .google-badge{display:inline-flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);font-size:.88rem;color:var(--muted)}
+  .google-badge strong{font-family:var(--display);font-weight:500;font-size:1.5rem;color:var(--ink)}
+  .rev-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:1.2rem}
+  .rev{margin:0;padding:1.6rem;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--glass-line);display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+  .rev blockquote{font-family:var(--display);font-size:1.12rem;line-height:1.45;color:var(--ink)}
+  .rev figcaption{font-size:.85rem;color:var(--muted)}
+  .rev figcaption b{display:block;color:var(--ink);font-weight:600}
+  .rev-photo{grid-row:span 2;background:linear-gradient(in oklch 160deg, oklch(97% .015 50 / .8), oklch(90% .04 35 / .7))}
+  .rev-photo img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--white)}
+  .rev-photo blockquote{font-size:1.4rem}
+  .brands{margin-top:2.6rem;text-align:center}
+  .brands p{font-size:.88rem;color:var(--muted);margin:0 auto .9rem}
+  .brands ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.6rem}
+  .brands li{list-style:none;font-family:var(--display);font-size:1.35rem;letter-spacing:.04em;color:oklch(45% .04 30)}
+  .clinic-photo{margin:0 0 2rem;border-radius:24px;overflow:hidden;border:1px solid rgba(250,245,240,.15)}
+  .clinic-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .clinic-photo figcaption{font-size:.82rem;opacity:.7;padding:.6rem .2rem 0}
+  @media (max-width:960px){
+    .catalog-grid{grid-template-columns:1fr 1fr}
+    .pdo-grid{grid-template-columns:1fr}
+    .ba-grid{grid-template-columns:1fr 1fr}
+    .rev-grid{grid-template-columns:1fr 1fr}
+    .rev-photo{grid-row:auto;grid-column:span 2}
+  }
+  @media (max-width:760px){
+    .catalog-grid,.ba-grid,.rev-grid{grid-template-columns:1fr}
+    .rev-photo{grid-column:auto}
+    .ba-grid{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
+    .ba{scroll-snap-align:start}
+  }
   .mini-id{display:none}
   @media (max-width:960px){
     .mini-id{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;padding:.4rem 1rem .4rem .4rem;border-radius:999px;
@@ -506,7 +579,7 @@
   <div class="wrap trust-row">
     <div><strong>+14 anos</strong><span>de experiência em estética</span></div>
     <div><strong>CRBM 21641</strong><span>biomédica com registro ativo</span></div>
-    <div><strong>Especialista</strong><span>em pós-operatório</span></div>
+    <div><strong class="stars-line">5,0 <span class="stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span></strong><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Estetica+Val+Antoniazzi+Av.+Sinfr%C3%B4nio+Brochado+624+Belo+Horizonte" target="_blank" rel="noopener">30 avaliações no Google</a></span></div>
     <div><strong>Exclusivo</strong><span>atendimento só seu, com hora marcada</span></div>
   </div>
 </section>
@@ -514,21 +587,27 @@
 <!-- QUEM SOU -->
 <section class="about" id="quem-sou">
   <div class="wrap about-grid">
+    <div class="about-media" data-reveal>
+      <div class="vcard">
+        <video class="vplayer" src="midia/val-apresentacao.mp4" poster="midia/val-apresentacao.jpg" preload="none" playsinline aria-label="Vídeo: a Dra. Val Antoniazzi se apresenta"></video>
+        <button class="vplay" aria-label="Assistir ao vídeo de apresentação da Dra. Val"><span class="vplay-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vplay-txt"><b>Assista</b>a Dra. Val se apresenta · 46 s</span></button>
+      </div>
+    </div>
     <div data-reveal>
       <h2>Prazer, sou a Dra. Val Antoniazzi</h2>
       <p>Sou biomédica, registrada no Conselho Regional de Biomedicina sob o número 21641, e há mais de 14 anos cuido da pele e da recuperação das minhas pacientes no Barreiro, em Belo Horizonte.</p>
       <p>Minha formação em saúde está presente em cada atendimento: antes de qualquer procedimento, avalio a pele, o histórico e o objetivo de cada pessoa. O resultado que busco é natural, seguro e feito para durar.</p>
       <p>Atendo num espaço pensado para ser a sua segunda casa, dedicado a tratamentos faciais e corporais, à beleza e ao bem-estar.</p>
-    </div>
-    <div class="career glow" data-reveal>
+    <div class="career glow">
       <div class="seal"><div><strong>CRBM</strong>21641<br>Biomédica</div></div>
       <h3 class="career-title">Formação e trajetória</h3>
       <ul class="timeline" aria-label="Formação e trajetória">
         <li><h3>Biomedicina</h3><p>Graduação em Biomedicina, com registro ativo no CRBM.</p></li>
-        <li><h3>Estética avançada</h3><p>Habilitação para procedimentos estéticos, como toxina botulínica e preenchimento.</p></li>
+        <li><h3>Estética avançada e harmonização facial</h3><p>Especializada em rejuvenescimento: toxina botulínica, preenchimentos, bioestimuladores e fios.</p></li>
         <li><h3>Especialista em pós-operatório</h3><p>Drenagem linfática e cuidado na recuperação após cirurgias plásticas.</p></li>
         <li><h3>Mais de 14 anos de experiência</h3><p>Hoje à frente do próprio espaço de estética no Barreiro.</p></li>
       </ul>
+    </div>
     </div>
   </div>
 </section>
@@ -593,13 +672,52 @@
         <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Estou em pós-operatório e quero saber sobre o acompanhamento.">Quero agendar</a>
       </div>
     </div>
-    <div class="also glow" data-reveal>
-      <h3>Também faço</h3>
-      <ul>
-        <li>Skinbooster</li><li>Bioestimulador de colágeno</li><li>Limpeza de pele</li><li>LEDterapia para acne</li><li>Ventosaterapia</li><li>Cuidado com cicatrizes</li>
-      </ul>
-      <p class="treat-more">Não achou o que procura? <a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber se você faz um procedimento.">Pergunte pelo WhatsApp</a>.</p>
+    <div class="catalog" data-reveal>
+      <h3 class="catalog-title">Todos os procedimentos</h3>
+      <div class="catalog-grid">
+        <div class="cgroup"><h4>Rejuvenescimento</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre botox.">Botox (toxina botulínica)</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre bioestimulador de colágeno.">Bioestimulador de colágeno</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre harmonização facial.">Harmonização facial</a></li></ul></div>
+        <div class="cgroup"><h4>Pele</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre skinbooster.">Skinbooster</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre microagulhamento e pdrn.">Microagulhamento e PDRN</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre tratamento de melasma.">Tratamento de melasma</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre limpeza de pele profunda.">Limpeza de pele profunda</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre ledterapia.">LEDterapia</a></li></ul></div>
+        <div class="cgroup"><h4>Corpo</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre pós-operatório.">Pós-operatório</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre drenagem linfática.">Drenagem linfática</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre radiofrequência e ultrassom.">Radiofrequência e ultrassom</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre ventosaterapia.">Ventosaterapia</a></li></ul></div>
+        <div class="cgroup"><h4>Lábios</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre preenchimento labial.">Preenchimento labial</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre hidratação labial profunda.">Hidratação labial profunda</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre contorno e desenho.">Contorno e desenho</a></li></ul></div>
+        <div class="cgroup"><h4>Bioestimuladores</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre sculptra.">Sculptra</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre radiesse.">Radiesse</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre estímulo de colágeno.">Estímulo de colágeno</a></li></ul></div>
+        <div class="cgroup"><h4>Fios</h4><ul><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre fio liso.">Fio liso</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre fios de pdo.">Fios de PDO</a></li><li><a class="wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre lifting facial sem cortes.">Lifting facial sem cortes</a></li></ul></div>
+      </div>
+      <p class="treat-more">Também: secagem de vasinhos e terapia capilar. Toque num procedimento para perguntar pelo WhatsApp.</p>
     </div>
+  </div>
+</section>
+
+<section class="pdo">
+  <div class="wrap pdo-grid" data-reveal>
+    <div class="pdo-media glow">
+      <video src="midia/fios-pdo.mp4" poster="midia/fios-pdo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: aplicação de fios de PDO pela Dra. Val"></video>
+    </div>
+    <div class="pdo-text">
+      <h2>Fio liso e fios de PDO: efeito lifting, sem cortes</h2>
+      <p>Os fios devolvem firmeza e contorno ao rosto e suavizam a flacidez, sem cirurgia. A aplicação é feita no consultório, em uma única sessão.</p>
+      <ul class="pdo-list">
+        <li>Procedimento minimamente invasivo, feito no mesmo dia</li>
+        <li>Recuperação tranquila, sem afastamento</li>
+        <li>Resultado natural</li>
+        <li>Estímulo contínuo de colágeno</li>
+      </ul>
+      <a class="btn btn-primary wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre os fios de PDO.">Quero saber dos fios</a>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="resultados">
+  <div class="wrap">
+    <div class="treat-head" data-reveal>
+      <h2>Resultados de pacientes</h2>
+      <p>Fotos de pacientes da Dra. Val, publicadas com autorização. Cada pele responde de um jeito, por isso o plano é sempre individual.</p>
+    </div>
+    <div class="ba-grid" data-reveal>
+      <figure class="ba"><img src="midia/ad-botox.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de toxina botulínica na testa: linhas de expressão suavizadas"><figcaption><b>Botox na testa</b>Linhas de expressão suavizadas, mantendo a expressão natural.</figcaption></figure>
+      <figure class="ba"><img src="midia/ad-labial.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de preenchimento labial: lábios com mais contorno e hidratação"><figcaption><b>Preenchimento labial</b>Mais contorno e hidratação, com volume na medida.</figcaption></figure>
+      <figure class="ba"><img src="midia/ad-drenagem.jpg" width="900" height="562" loading="lazy" alt="Antes e depois de pós-operatório com drenagem linfática: abdômen com menos inchaço"><figcaption><b>Pós-operatório</b>Menos inchaço com drenagem linfática após a cirurgia.</figcaption></figure>
+    </div>
+    <p class="ba-note">Os resultados variam de pessoa para pessoa e dependem da avaliação, do protocolo e dos cuidados em casa.</p>
   </div>
 </section>
 
@@ -616,6 +734,38 @@
       <figure tabindex="0" role="button" data-title="Ventosaterapia" data-desc="Técnica com ventosas que estimula a circulação e ajuda a relaxar a musculatura." data-msg="Olá, Dra. Val! Quero saber mais sobre a ventosaterapia." data-cta="Quero agendar" class="shot"><img src="galeria/ventosaterapia.jpg" width="600" height="1067" loading="lazy" alt="Ventosaterapia, circulação e relaxamento"><figcaption><b>Ventosaterapia</b>circulação e relaxamento</figcaption></figure>
   </div>
   <p class="wrap gallery-note">Fotos do Instagram <a href="https://www.instagram.com/valantoniazzi.estetica/" target="_blank" rel="noopener">@valantoniazzi.estetica</a></p>
+</section>
+
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="treat-head" data-reveal>
+      <h2>Quem é cliente, recomenda</h2>
+      <a class="google-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Estetica+Val+Antoniazzi+Av.+Sinfr%C3%B4nio+Brochado+624+Belo+Horizonte" target="_blank" rel="noopener"><strong>5,0</strong><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.3l-5.6 2.9 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span>30 avaliações no Google</span></a>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev rev-photo glow" data-reveal>
+        <img src="midia/euniceia.jpg" width="300" height="328" loading="lazy" alt="Euniceia Sanches, cliente">
+        <blockquote>“A Val é muito profissional e uma profissional de mão cheia. Sempre faço botox com ela e ela se tornou uma amiga.”</blockquote>
+        <figcaption><b>Euniceia Sanches</b>Toxina botulínica</figcaption>
+      </figure>
+      <figure class="rev glow" data-reveal>
+        <blockquote>“Meu cabelo estava muito enfraquecido, tinha caído bastante. Comecei um tratamento com a Dra. Val Antoniazzi e o resultado foi excelente.”</blockquote>
+        <figcaption><b>Dra. Patrícia Bragança</b>Terapia capilar</figcaption>
+      </figure>
+      <figure class="rev glow" data-reveal>
+        <blockquote>“Sou cliente fiel da Val e não troco por outra estética.”</blockquote>
+        <figcaption><b>Cliente</b>Avaliação no Google</figcaption>
+      </figure>
+      <figure class="rev glow" data-reveal>
+        <blockquote>“Atendimento de qualidade, cuidado e dedicação com os clientes, super recomendo.”</blockquote>
+        <figcaption><b>Cliente</b>Avaliação no Google</figcaption>
+      </figure>
+    </div>
+    <div class="brands" data-reveal>
+      <p>Produtos de marcas reconhecidas e aprovadas pela Anvisa</p>
+      <ul><li>Allergan</li><li>Galderma</li><li>Merz</li><li>Pharmasure</li><li>IBRAMED</li></ul>
+    </div>
+  </div>
 </section>
 
 <!-- COMO FUNCIONA -->
@@ -651,7 +801,8 @@
       <p style="color:var(--muted);margin-top:1.1rem">Não achou sua dúvida? Me mande uma mensagem, eu respondo pessoalmente.</p>
     </div>
     <div>
-      <details open><summary>Biomédico pode aplicar botox e preenchimento?</summary><p>Sim. O biomédico habilitado em estética pode realizar esses procedimentos, conforme as normas do Conselho Federal de Biomedicina. Você pode conferir meu registro: CRBM 21641.</p></details>
+      <details open><summary>Os resultados ficam naturais?</summary><p>Sim. O compromisso é com a naturalidade: cada protocolo é planejado para realçar as suas características, para você se reconhecer no espelho, só que mais bonita e descansada.</p></details>
+      <details><summary>Biomédico pode aplicar botox e preenchimento?</summary><p>Sim. O biomédico habilitado em estética pode realizar esses procedimentos, conforme as normas do Conselho Federal de Biomedicina. Você pode conferir meu registro: CRBM 21641.</p></details>
       <details><summary>Preciso fazer avaliação antes?</summary><p>Sim. É na avaliação que vejo se o procedimento é indicado para você e combinamos juntas o plano.</p></details>
       <details><summary>Quando começar a drenagem no pós-operatório?</summary><p>Depende da cirurgia e da liberação do seu cirurgião. Me chame com a data da cirurgia que eu oriento você.</p></details>
       <details><summary>Onde fica o consultório?</summary><p>Av. Sinfrônio Brochado, 624, sala 109, no Barreiro, em Belo Horizonte.</p></details>
@@ -664,8 +815,10 @@
   <div class="wrap contact-grid">
     <div>
       <h2>Venha me visitar</h2>
+      <figure class="clinic-photo"><img src="midia/clinica-sala.jpg" width="1100" height="619" loading="lazy" alt="Sala de atendimento da clínica, com maca, cadeiras e equipamentos"><figcaption>Sala de atendimento privativa, no Barreiro</figcaption></figure>
       <div class="info">
         <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Endereço</small>Av. Sinfrônio Brochado, 624, sala 109<br>Barreiro, Belo Horizonte, MG, 30640-000</div></div>
+        <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Horário</small>Segunda a sexta, das 9h às 18h<br>Sábado, das 9h às 12h · com hora marcada</div></div>
         <a class="info-item info-link wa-link" href="#" aria-label="Falar com a Dra. Val no WhatsApp, (31) 99711-9993"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></span><span><small>WhatsApp</small>(31) 99711-9993</span></a>
       </div>
       <div class="socials">
@@ -815,6 +968,16 @@
   modal.querySelector('.pm-close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', () => { drag = null; userScroll(300); });
+
+  // vídeo de apresentação: toca com som ao tocar no botão
+  document.querySelectorAll('.vcard').forEach(card => {
+    const v = card.querySelector('video'), b = card.querySelector('.vplay');
+    b.addEventListener('click', () => { card.classList.add('playing'); v.controls = true; v.play(); });
+    v.addEventListener('ended', () => card.classList.remove('playing'));
+  });
+  // vídeo dos fios: só roda quando está na tela
+  const pdoV = document.querySelector('.pdo-media video');
+  if (pdoV) { if (reduce) pdoV.removeAttribute('autoplay'); new IntersectionObserver(([e]) => { if (reduce) return; e.isIntersecting ? pdoV.play().catch(()=>{}) : pdoV.pause(); }, {threshold:.25}).observe(pdoV); }
 </script>
 </body>
 </html>
