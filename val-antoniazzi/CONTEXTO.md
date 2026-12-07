@@ -37,5 +37,9 @@ A confirmar com a Val: textos dos benefícios na vitrine e sugestões do teste d
 - A foto tem 720×960. Para o fundo inteiro no computador, falta uma foto deitada de 1920 px ou mais.
 - O CSS novo está no fim do `<style>`, no bloco "hero com a foto em tela cheia".
 
+## Desempenho (07/12/2026)
+- Bloco "desempenho no computador" no fim do `<style>`. A borda que gira (`.glow`) só anda ao passar o mouse, a luz de fundo (`body::before`) ficou parada e o vidro sobre fundo liso não usa mais desfoque. A legenda da vitrine também perdeu o desfoque e ganhou um fundo 88% branco.
+- Ao criar efeito novo, evitar desfoque (`backdrop-filter`) sobre coisas que se mexem e animação infinita de variável CSS.
+
 ## Regras de publicação
 Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.

@@ -687,6 +687,17 @@
     .hero .btn-line{color:#fff;border-color:rgba(255,255,255,.55)}
     .hero .specialties li{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);box-shadow:none}
   }
+
+  /* desempenho no computador (07/12/2026): mesmo visual, menos trabalho por quadro */
+  /* a borda que gira só anda quando aparece (passar o mouse); antes girava invisível o tempo todo em 14 cartões */
+  .glow::after{animation-play-state:paused}
+  .glow:hover::after,.glow:focus-within::after{animation-play-state:running}
+  /* a luz de fundo fica parada: o movimento era de 3% em 26s e obrigava todo vidro a refazer o desfoque a cada quadro */
+  body::before{animation:none;will-change:auto}
+  /* vidro sobre fundo liso: o desfoque não muda a cor, então sai o desfoque e fica a mesma cor */
+  .career,.also,.catalog,.finder-card,.rev,.step,.trust-row,.treat-row .btn-line,.specialties li{-webkit-backdrop-filter:none;backdrop-filter:none}
+  /* legenda da vitrine (12 fotos andando sem parar): fundo um pouco mais firme no lugar do desfoque */
+  .shot .shot-cap{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in oklch, var(--white) 88%, transparent)}
 </style>
 </head>
 <body>
@@ -1116,7 +1127,7 @@
       tl.style.setProperty('--p', (p * 100) + '%');
       items.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < mid));
     };
-    addEventListener('scroll', () => requestAnimationFrame(draw), {passive:true}); draw();
+    let tlTick = false; addEventListener('scroll', () => { if (!tlTick) { tlTick = true; requestAnimationFrame(() => { tlTick = false; draw(); }); } }, {passive:true}); draw();
   }
   // foto inclina de leve seguindo o mouse (só em telas com mouse)
   const art = document.querySelector('.hero-art'), frame = art && art.querySelector('.arch-frame'), tag = art && art.querySelector('.tag');
