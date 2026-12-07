@@ -44,5 +44,9 @@ A confirmar com a Val: textos dos benefícios na vitrine e sugestões do teste d
 ## Vitrine (07/12/2026)
 - No computador, há setas ‹ › ao lado do título "O cuidado em cada detalhe". Cada clique passa uma foto, e depois a vitrine espera 2,5 s para voltar a andar sozinha. Com o mouse em cima, ela fica parada. No celular não há setas: o cliente arrasta com o dedo.
 
+## Avaliações (07/12/2026)
+- Só a Euniceia tem foto (`midia/euniceia.jpg`). As outras três têm um círculo (`.rev-av`): "P" para a Dra. Patrícia Bragança e um ícone neutro para as duas "Cliente".
+- Não usar foto de perfil do Google ou do Instagram. A Val pede a foto e a autorização à cliente; com isso, trocar o `.rev-av` por `<img>`, como no cartão da Euniceia.
+
 ## Regras de publicação
 Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.
