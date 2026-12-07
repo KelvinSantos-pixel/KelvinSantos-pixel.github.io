@@ -23,13 +23,19 @@ Do site antigo (esteticavalantoniazzi.vercel.app): "+500 pacientes", "4,9 de sat
 - `val.jpg`: foto de jaleco (Instagram).
 - `galeria/`: fotos da vitrine (Instagram).
 - `midia/`: vídeos e fotos do site antigo, já comprimidos.
-- `fonts/`: Fraunces e Figtree hospedadas aqui (não usar Google Fonts).
+- `fonts/`: Playfair Display (títulos) e Figtree (texto) hospedadas aqui (não usar Google Fonts). Os arquivos Fraunces ficaram na pasta, mas não são mais usados.
 
 ## Estado em 06/12/2026 (12h)
 Ordem: topo com o nome dela, confiança, resultados (comparador), teste "Qual tratamento é para você?" e planejador de pós,
 tratamentos, oferta de pós, fios de PDO, avaliações, sobre (vídeo), vitrine, como funciona, por que biomédica, dúvidas, contato.
 Cores: rosê da marca + azul-marinho só nos detalhes; brilho de fundo bem fraco (pedido da Emanuelly).
 A confirmar com a Val: textos dos benefícios na vitrine e sugestões do teste de tratamento.
+
+## Mudança em 07/12/2026
+- Topo: a foto `val.jpg` ocupa a tela toda. No computador, ela vai até as bordas de cima, da direita e de baixo e se funde com o creme à esquerda. No celular, fica atrás do texto branco. O arco e a grade de pontos saíram.
+- Títulos: Playfair Display no lugar da Fraunces "soft".
+- A foto tem 720×960. Para o fundo inteiro no computador, falta uma foto deitada de 1920 px ou mais.
+- O CSS novo está no fim do `<style>`, no bloco "hero com a foto em tela cheia".
 
 ## Regras de publicação
 Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.

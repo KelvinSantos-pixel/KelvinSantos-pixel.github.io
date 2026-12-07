@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f6eee8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23a8705f'/><text x='32' y='43' font-family='Georgia' font-size='30' fill='white' text-anchor='middle' font-style='italic'>V</text></svg>">
 <link rel="preload" href="val.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   document.documentElement.classList.add('js');
@@ -35,13 +35,13 @@
 }
 </script>
 <style>
-  @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-soft-normal.woff2) format('woff2-variations')}
-  @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-soft-italic.woff2) format('woff2-variations')}
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair-latin-wght-normal.woff2) format('woff2')}
+  @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-latin-wght-italic.woff2) format('woff2')}
   @font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2-variations')}
   :root{
     --cream:#faf5f0; --sand:#f2e7dd; --blush:#ecd6cb; --rose:#a8705f; --rose-deep:#7e4c3f;
     --ink:#3a2924; --muted:#6c5851; --gold:#bf9d73; --white:#fffdfb;
-    --display:'Fraunces', Georgia, serif; --text:'Figtree', system-ui, sans-serif;
+    --display:'Playfair Display', Georgia, 'Times New Roman', serif; --text:'Figtree', system-ui, sans-serif;
     --r-lg:36px; --pad-card:10px;
     --line:rgba(126,76,63,.18);
   }
@@ -56,7 +56,7 @@
   a{color:inherit;text-decoration:none}
   :focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
   .wrap{width:min(1180px,90vw);margin-inline:auto}
-  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;font-variation-settings:'SOFT' 100}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.005em}
   h2{font-size:clamp(2.2rem,4.6vw,3.5rem)}
   section{padding:clamp(28px,3.6vw,52px) 0}
   p{max-width:62ch}
@@ -654,6 +654,38 @@
     .hero-art .arch-frame::before,.band::before{animation:softHalo 7s ease-in-out infinite alternate}
     .js [data-reveal]{transform:none;transition:opacity .8s var(--ease)}
     .treat-row:hover h3,.shot:hover img{transform:none}
+  }
+
+  /* hero com a foto em tela cheia + títulos em serifada (07/12/2026) */
+  .hero{min-height:100svh;padding:120px 0 80px;isolation:isolate}
+  .hero::after{display:none}
+  .hero .wrap{position:static}
+  .hero-copy{position:relative;z-index:2}
+  .hero-art{position:absolute;top:0;right:0;bottom:0;left:auto;width:56%;max-width:none;margin:0;z-index:1;perspective:none;transform:none!important}
+  .hero-art .arch-frame{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;padding:0;background:none;border:0;box-shadow:none;transform:none!important}
+  .hero-art .arch-frame::before{display:none}
+  .hero-art .arch{border-radius:0;background:oklch(90% .02 50)}
+  .hero-art .arch img{object-position:42% 22%}
+  .hero-art .arch::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg, var(--cream) 0%, color-mix(in oklch, var(--cream) 55%, transparent) 14%, transparent 40%),
+               linear-gradient(180deg, transparent 78%, color-mix(in oklch, var(--cream) 60%, transparent))}
+  .hero-art .tag{left:auto;right:5%;bottom:9%}
+  @media (min-width:961px){header:not(.scrolled) .menu{background:color-mix(in oklch, var(--cream) 80%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-line);border-radius:999px;padding:.35rem .4rem .35rem 1.3rem}}
+  @media (max-width:960px){
+    .hero{align-items:end;padding:110px 0 44px}
+    .hero-art{width:100%;left:0}
+    .hero{padding-bottom:32px}
+    .hero-art .arch img{object-position:42% 0%}
+    .hero-art .arch::after{background:linear-gradient(180deg, color-mix(in oklch, var(--cream) 90%, transparent) 0, color-mix(in oklch, var(--cream) 55%, transparent) 9%, transparent 17%, transparent 44%, oklch(18% .03 35 / .55) 62%, oklch(15% .03 35 / .92) 100%)}
+    .hero h1{font-size:clamp(2.3rem,10vw,3rem);margin-bottom:.9rem}
+    .hero .lead{font-size:.98rem;margin-bottom:1.4rem}
+    .hero .specialties{display:none}
+    .hero-art .tag,.mini-id{display:none!important}
+    .hero h1{color:#fff}
+    .hero h1 .sig{color:oklch(90% .05 45)}
+    .hero .lead{color:rgba(255,255,255,.88)}
+    .hero .btn-line{color:#fff;border-color:rgba(255,255,255,.55)}
+    .hero .specialties li{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);box-shadow:none}
   }
 </style>
 </head>
