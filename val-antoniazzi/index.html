@@ -698,6 +698,11 @@
   .career,.also,.catalog,.finder-card,.rev,.step,.trust-row,.treat-row .btn-line,.specialties li{-webkit-backdrop-filter:none;backdrop-filter:none}
   /* legenda da vitrine (12 fotos andando sem parar): fundo um pouco mais firme no lugar do desfoque */
   .shot .shot-cap{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in oklch, var(--white) 88%, transparent)}
+
+  /* vitrine: setas só no computador (07/12/2026) */
+  .gnav-wrap{display:none;gap:.6rem;flex-shrink:0}
+  @media (hover:hover) and (pointer:fine){.gnav-wrap{display:flex}}
+  .gnav:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -984,6 +989,10 @@
 <section class="gallery" aria-label="Galeria de tratamentos">
   <div class="wrap gallery-head" data-reveal>
     <h2>O cuidado em cada detalhe</h2>
+    <div class="gnav-wrap">
+      <button type="button" class="gnav" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="gnav" data-dir="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
   <div class="rail" tabindex="0" aria-label="Fotos de tratamentos, role para o lado">
       <div tabindex="0" role="button" data-title="LEDterapia azul" data-benefits="Ajuda a controlar a acne|Reduz a oleosidade da pele|Sem agulhas e sem dor" data-desc="Luz azul que ajuda a controlar a acne e a oleosidade da pele, sem agulhas e sem dor. As sessões são rápidas e podem ser combinadas com a limpeza de pele." data-msg="Olá, Dra. Val! Quero saber mais sobre a LEDterapia para acne." data-cta="Quero agendar" class="shot"><img src="galeria/led-azul.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia azul, controle da acne"><span class="shot-cap"><b>LEDterapia azul</b>controle da acne</span></div>
@@ -1163,11 +1172,24 @@
     const dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t;
     // se a rolagem mudou por fora (dedo, trackpad), segue a pessoa e retoma logo depois
     if (!drag && Math.abs(rail.scrollLeft - setLeft) > 2) { pos = rail.scrollLeft; wrap(); if (pos !== rail.scrollLeft) rail.scrollLeft = pos; setLeft = rail.scrollLeft; userScroll(400); }
-    if (visible && !document.hidden && !drag && performance.now() > userUntil) {
+    if (glide) {
+      const k = Math.min(1, (t - glide.t0) / 480), e = 1 - Math.pow(1 - k, 3);
+      glide.cur = glide.from + (glide.to - glide.from) * e; pos = glide.cur; wrap(); rail.scrollLeft = pos; setLeft = rail.scrollLeft;
+      if (k >= 1) { glide = null; userScroll(2500); }
+    } else if (visible && !document.hidden && !drag && !hovering && performance.now() > userUntil) {
       pos += speed() * dt; wrap(); rail.scrollLeft = pos; setLeft = rail.scrollLeft;
     }
     requestAnimationFrame(vitrineFrame);
   };
+  // setas (computador): passa uma foto por clique; com o mouse em cima, a vitrine espera
+  let glide = null, hovering = false;
+  const stepW = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+  document.querySelectorAll('.gnav').forEach(b => b.addEventListener('click', () => {
+    const left = glide ? glide.to - (glide.cur ?? glide.from) : 0;
+    glide = {from: pos, to: pos + left + stepW() * +b.dataset.dir, t0: performance.now()};
+  }));
+  rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  rail.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; userScroll(600); } });
   requestAnimationFrame(vitrineFrame);
   // toque no celular: rolagem nativa; sincroniza a posição e retoma logo após soltar
   const userScroll = ms => { userUntil = performance.now() + ms; };

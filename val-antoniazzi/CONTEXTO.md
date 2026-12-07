@@ -41,5 +41,8 @@ A confirmar com a Val: textos dos benefícios na vitrine e sugestões do teste d
 - Bloco "desempenho no computador" no fim do `<style>`. A borda que gira (`.glow`) só anda ao passar o mouse, a luz de fundo (`body::before`) ficou parada e o vidro sobre fundo liso não usa mais desfoque. A legenda da vitrine também perdeu o desfoque e ganhou um fundo 88% branco.
 - Ao criar efeito novo, evitar desfoque (`backdrop-filter`) sobre coisas que se mexem e animação infinita de variável CSS.
 
+## Vitrine (07/12/2026)
+- No computador, há setas ‹ › ao lado do título "O cuidado em cada detalhe". Cada clique passa uma foto, e depois a vitrine espera 2,5 s para voltar a andar sozinha. Com o mouse em cima, ela fica parada. No celular não há setas: o cliente arrasta com o dedo.
+
 ## Regras de publicação
 Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.
