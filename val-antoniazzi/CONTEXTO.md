@@ -53,7 +53,7 @@ Ajustes pequenos podem ir direto; mudanças grandes, mostrar prévia antes.
 
 ## CX + motion 3D (10/12/2026, branch `val/cx-motion-3d`, ainda não publicado)
 Referências: Pinterest (pele em camadas 3D, esferas de vidro, creme e rosê).
-- Topo: 3 pérolas de vidro (`.pearls`) que flutuam e seguem o mouse em profundidades diferentes. Só no computador.
+- Topo: as pérolas de vidro saíram em 12/12/2026 (ficavam soltas em cima da foto). Não recolocar.
 - Seção nova `#como-age` (depois de Tratamentos): pele em 3D com 4 camadas. Cada aba (Botox, labial, bioestimulador, fios, drenagem) abre as camadas de cima e mostra onde age, quando aparece, quanto dura, volta à rotina e retorno. Dados no objeto `T` do script.
 - Seção nova `#cuidado` (depois de "Como funciona"): procedimento e data → marcos de revisão e retoque, um arquivo .ics gerado no aparelho (só os lembretes futuros) e o WhatsApp com a mensagem pronta. Dados no objeto `P`.
 - Avaliações: faixa "Avaliar no Google".

@@ -720,22 +720,6 @@
   /* cartões que inclinam seguindo o mouse */
   [data-tilt]{transition:transform .6s var(--ease-out);transform-style:preserve-3d;will-change:transform}
 
-  /* pérolas de vidro flutuando no topo */
-  .pearls{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-  .pearl{position:absolute;transition:transform 1.1s var(--ease-out)}
-  .pearl i{display:block;width:100%;height:100%;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%, #fff 0 6%, oklch(97% .015 40 / .95) 14%, oklch(88% .05 35 / .75) 46%, oklch(72% .08 32 / .55) 72%, oklch(60% .09 30 / .35) 100%);
-    box-shadow:inset -10px -14px 28px oklch(55% .09 30 / .35), inset 8px 10px 20px rgba(255,255,255,.7), 0 30px 50px -26px oklch(40% .08 30 / .55);
-    animation:pearlFloat 9s ease-in-out infinite alternate}
-  .pearl:nth-child(1){width:88px;height:88px;left:45.5%;top:15%}
-  .pearl:nth-child(2){width:44px;height:44px;left:48%;top:66%}
-  .pearl:nth-child(2) i{animation-duration:7s;animation-delay:-2s}
-  .pearl:nth-child(3){width:24px;height:24px;left:44%;top:88%}
-  .pearl:nth-child(3) i{animation-duration:11s;animation-delay:-5s}
-  @keyframes pearlFloat{from{transform:translate3d(0,-10px,0) rotate(0)}to{transform:translate3d(0,14px,0) rotate(25deg)}}
-  @media (max-width:960px){.pearls{display:none}}
-  @media (prefers-reduced-motion:reduce){.pearl i{animation:none}}
-
   /* etapas numeradas 01–04 */
   .steps-grid{counter-reset:etapa}
   .step{counter-increment:etapa}
@@ -835,7 +819,6 @@
 
 <main>
 <section class="hero">
-  <div class="pearls" aria-hidden="true"><span class="pearl"><i></i></span><span class="pearl"><i></i></span><span class="pearl"><i></i></span></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="mini-id" aria-hidden="true"><img src="val.jpg" alt="" width="56" height="56"><span><b>Biomédica · CRBM 21641</b>mais de 14 anos de experiência</span></div>
@@ -1559,16 +1542,6 @@
     const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const waLink = m => `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(m)}`;
     const dmy = d => d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'});
-
-    // pérolas do topo: andam em profundidades diferentes seguindo o mouse
-    const hero = document.querySelector('.hero'), pearls = [...document.querySelectorAll('.pearl')];
-    if (hero && pearls.length && fino && !reduce) {
-      hero.addEventListener('pointermove', e => {
-        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-        pearls.forEach((p, i) => { const k = [38, 22, 12][i] || 10; p.style.transform = `translate3d(${x * -k}px, ${y * -k}px, 0)`; });
-      });
-      hero.addEventListener('pointerleave', () => pearls.forEach(p => p.style.transform = ''));
-    }
 
     // cartões inclinam de leve seguindo o mouse
     if (fino && !reduce) document.querySelectorAll('.step, .rev, .skin-card, .care-card').forEach(c => {
