@@ -61,3 +61,10 @@ Referências: Pinterest (pele em camadas 3D, esferas de vidro, creme e rosê).
 
 ## A confirmar com a Val (novo)
 Prazos das abas da pele e do calendário (efeito, duração, revisão em 15 dias, retoques). São valores comuns de mercado, não dela.
+
+## Pele em 3D v2 (11/12/2026, branch `val/pele-3d-v2`)
+- As placas empilhadas viraram um corte de pele em SVG, desenhado pelo script (bloco "pele em 3D v2"): epiderme com pelos, derme com colágeno, capilares, artéria e veia com sangue correndo, gordura com células e vaso linfático, e músculo com fibras.
+- Cada aba é uma animação com passos numerados e uma barra para arrastar: Botox (agulha até o músculo, que para de contrair, e a ruga do topo some), labial (gel na derme e volume), bioestimulador (partículas e colágeno novo), fios (cânula leva o fio roxo pela gordura e a pele sobe) e drenagem (ondas das mãos, gotas de inchaço somem e a linfa acelera).
+- Os quadros-chave ficam em `T[...].k`, e os parâmetros (W ruga, K contração, G gel, C colágeno, F fio, S inchaço...) ficam em `D`.
+- Só anima com a seção na tela. Com movimento reduzido no sistema, mostra direto o resultado final.
+- No celular, as abas vêm antes do desenho.
