@@ -811,6 +811,19 @@
   [data-tilt]{will-change:auto}
   [data-tilt]:hover{will-change:transform}
   @media (prefers-reduced-motion:reduce){.js .contact{clip-path:none;transition:none}}
+
+  /* menu em tablet e notebook pequeno (12/12/2026): entre 761 e 1020px o menu em linha não cabia; vira o botão de menu */
+  @media (max-width:1020px){
+    .menu{position:fixed;inset:0;background:var(--cream);flex-direction:column;justify-content:center;font-family:var(--display);font-size:1.6rem;transform:translateX(100%);visibility:hidden;transition:transform .45s ease, visibility 0s .45s}
+    header:not(.scrolled) .menu{background:var(--cream);border:0;border-radius:0;padding:0}
+    .menu.open{transform:none;visibility:visible;transition:transform .45s ease}
+    .menu .btn{font-family:var(--text);font-size:1.05rem;padding:.9em 2em;margin-top:.6rem}
+    body:has(.menu.open) .wa-float{opacity:0;pointer-events:none}
+    .burger{display:block}
+    .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  }
 </style>
 </head>
 <body>

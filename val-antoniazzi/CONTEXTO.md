@@ -73,3 +73,6 @@ Prazos das abas da pele e do calendário (efeito, duração, revisão em 15 dias
 Bloco "rolagem mais lisa" no fim do `<style>`: sem desfoque de fundo no cabeçalho, no menu, no selo CRBM e nos botões sobre fotos; a foto do topo não guarda mais filtro depois de entrar; as luzes com `filter: blur` viraram degradês; o recorte da seção de contato anima uma vez ao aparecer (não a cada rolagem).
 No script: a pele 3D só refaz as formas quando elas mudam e lê os trajetos de uma tabela; a vitrine não faz nada fora da tela; o vídeo dos fios só toca visível.
 Regra: nada de `filter`/`backdrop-filter` em coisa que se mexe ou fica fixa na tela.
+
+## Menu em tablet (12/12/2026)
+Bug antigo: entre 761 e 1020px o menu em linha não cabia (logo quebrava e "Agendar" saía cortado). O botão de menu agora vale até 1020px (bloco "menu em tablet" no fim do `<style>`).
