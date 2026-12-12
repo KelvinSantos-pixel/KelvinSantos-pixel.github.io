@@ -68,3 +68,8 @@ Prazos das abas da pele e do calendário (efeito, duração, revisão em 15 dias
 - Os quadros-chave ficam em `T[...].k`, e os parâmetros (W ruga, K contração, G gel, C colágeno, F fio, S inchaço...) ficam em `D`.
 - Só anima com a seção na tela. Com movimento reduzido no sistema, mostra direto o resultado final.
 - No celular, as abas vêm antes do desenho.
+
+## Rolagem mais lisa (12/12/2026)
+Bloco "rolagem mais lisa" no fim do `<style>`: sem desfoque de fundo no cabeçalho, no menu, no selo CRBM e nos botões sobre fotos; a foto do topo não guarda mais filtro depois de entrar; as luzes com `filter: blur` viraram degradês; o recorte da seção de contato anima uma vez ao aparecer (não a cada rolagem).
+No script: a pele 3D só refaz as formas quando elas mudam e lê os trajetos de uma tabela; a vitrine não faz nada fora da tela; o vídeo dos fios só toca visível.
+Regra: nada de `filter`/`backdrop-filter` em coisa que se mexe ou fica fixa na tela.
