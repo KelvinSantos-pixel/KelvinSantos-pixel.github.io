@@ -89,3 +89,9 @@ Bug antigo: entre 761 e 1020px o menu em linha não cabia (logo quebrava e "Agen
 - `retornos/index.html`: página só da Val (noindex, sem link no site). Ela anota paciente, WhatsApp, procedimento e data; a página separa atrasados / próximos 14 dias / mais para frente e monta a mensagem de WhatsApp com o link dos cuidados. Dados só no `localStorage` do aparelho dela (chave `val-retornos-v1`); cópia .json/.csv e restauração (só acrescenta, não apaga). Lembretes no objeto `P` (revisão 15 dias, retoque botox 120, manutenção labial/fios 240...). Procedimento antigo: lembretes vencidos há mais de 7 dias ficam como feitos, menos o último.
 - QR code para a recepção: o Chrome gera (Compartilhar › Criar QR code) com o link `cuidados/`.
 - Ficaram com a Val: domínio próprio (~R$ 40/ano, cadastro dela), "preço a partir de" (valores dela) e mais avaliações (autorização das pacientes).
+
+## Pele em 3D v3 (14/12/2026, branch `val/pele-3d-v3`)
+- Agulha com haste de tamanho variável: a seringa fica sempre fora da pele (antes entrava inteira na derme). Fios: a cânula entra pela lateral.
+- Rugas: três sulcos no topo (sombra + brilho) e três vales no corte; somem com o tratamento. Toxina virou nuvem lilás difusa + anel de onda + zona "calma" no músculo.
+- Faces laterais com fibras do músculo e células de gordura; sombra embaixo do músculo; pelos mais suaves.
+- Movimento: easing por trecho no keyframe (`[t, valor, 'o'|'i'|'io']`); todo tratamento fecha com uma faixa de brilho passando no topo (parâmetro `Z`). Continua sem `filter` (o `fGlow` que sobrava saiu).
