@@ -812,6 +812,18 @@
   [data-tilt]:hover{will-change:transform}
   @media (prefers-reduced-motion:reduce){.js .contact{clip-path:none;transition:none}}
 
+  /* aberto agora (14/12/2026): horário do consultório perto dos botões de WhatsApp */
+  .open-now{display:inline-flex;align-items:center;gap:.55rem;margin-top:1rem;font-size:.88rem;line-height:1.35;color:var(--muted);max-width:none}
+  .open-now[hidden]{display:none}
+  .open-now::before{content:"";flex:0 0 9px;height:9px;border-radius:50%;background:#c9a15a;box-shadow:0 0 0 4px color-mix(in oklch, #c9a15a 22%, transparent)}
+  .open-now.on::before{background:#3f9b62;box-shadow:0 0 0 4px color-mix(in oklch, #3f9b62 22%, transparent)}
+  .open-now b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .js .hero .open-now{opacity:0;animation:fadeRise var(--t-std) var(--ease) .74s forwards}
+  @media (prefers-reduced-motion:reduce){.js .hero .open-now{animation-name:softIn}}
+  .band .open-now{color:inherit;opacity:.9}
+  .band .open-now b{color:inherit}
+  @media (max-width:960px){.hero .open-now{color:rgba(255,255,255,.88)}.hero .open-now b{color:#fff}}
+
   /* menu em tablet e notebook pequeno (12/12/2026): entre 761 e 1020px o menu em linha não cabia; vira o botão de menu */
   @media (max-width:1020px){
     .menu{position:fixed;inset:0;background:var(--cream);flex-direction:column;justify-content:center;font-family:var(--display);font-size:1.6rem;transform:translateX(100%);visibility:hidden;transition:transform .45s ease, visibility 0s .45s}
@@ -839,7 +851,7 @@
       <a href="#descubra">Descubra</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
-      <a class="btn btn-primary wa-link" href="#" >Agendar</a>
+      <a class="btn btn-primary wa-link" href="#" data-msg="Olá, Dra. Val! Quero agendar uma avaliação.">Agendar</a>
     </div>
   </nav>
 </header>
@@ -852,12 +864,13 @@
       <h1><span class="ln"><span>Dra. Val</span></span><span class="ln"><span>Antoniazzi</span></span><span class="ln"><span class="sig">Estética avançada com olhar de saúde</span></span></h1>
       <p class="lead">Toxina botulínica, preenchimento labial, drenagem linfática e cuidado no pós-operatório, no Barreiro, em Belo Horizonte.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary wa-link" href="#" >
+        <a class="btn btn-primary wa-link" href="#" data-msg="Olá, Dra. Val! Vi o seu site e quero agendar a minha avaliação.">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
           Agendar avaliação
         </a>
         <a class="btn btn-line" href="#resultados">Ver resultados</a>
       </div>
+      <p class="open-now" hidden></p>
       <ul class="specialties" aria-label="Especialidades">
         <li>Botox</li><li>Preenchimento labial</li><li>Drenagem linfática</li><li>Pós-operatório</li>
       </ul>
@@ -980,17 +993,17 @@
       <div class="treat-row" data-reveal>
         <h3>Toxina botulínica<small>Botox</small></h3>
         <p>Suaviza as linhas de expressão da testa, da glabela e ao redor dos olhos, com resultado leve que preserva a sua expressão.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre botox.">Quero agendar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero agendar botox.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Preenchimento labial<small>Ácido hialurônico</small></h3>
         <p>Contorno, hidratação e volume na medida certa para o seu rosto, sempre buscando um resultado natural.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre preenchimento labial.">Quero agendar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero agendar preenchimento labial.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Drenagem linfática<small>DLM</small></h3>
         <p>Movimentos suaves e ritmados que reduzem inchaço e retenção de líquidos, com sensação de leveza logo na primeira sessão.</p>
-        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero saber mais sobre drenagem linfática.">Quero agendar</a>
+        <a class="btn btn-line wa-link" href="#" data-msg="Olá, Dra. Val! Quero agendar drenagem linfática.">Quero agendar</a>
       </div>
       <div class="treat-row" data-reveal>
         <h3>Pós-operatório<small>Cirurgia plástica</small></h3>
@@ -1165,7 +1178,7 @@
   <div class="rail" tabindex="0" aria-label="Fotos de tratamentos, role para o lado">
       <div tabindex="0" role="button" data-title="LEDterapia azul" data-benefits="Ajuda a controlar a acne|Reduz a oleosidade da pele|Sem agulhas e sem dor" data-desc="Luz azul que ajuda a controlar a acne e a oleosidade da pele, sem agulhas e sem dor. As sessões são rápidas e podem ser combinadas com a limpeza de pele." data-msg="Olá, Dra. Val! Quero saber mais sobre a LEDterapia para acne." data-cta="Quero agendar" class="shot"><img src="galeria/led-azul.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia azul, controle da acne"><span class="shot-cap"><b>LEDterapia azul</b>controle da acne</span></div>
       <div tabindex="0" role="button" data-title="Alta frequência" data-benefits="Ação antisséptica na pele|Acalma e ajuda na cicatrização|Complementa a limpeza de pele" data-desc="Recurso de ação calmante e antisséptica, que ajuda a pele a se recuperar. Complementa a limpeza de pele e o tratamento da acne." data-msg="Olá, Dra. Val! Quero saber mais sobre a alta frequência." data-cta="Quero agendar" class="shot"><img src="galeria/alta-frequencia.jpg" width="600" height="1067" loading="lazy" alt="Alta frequência, ação calmante e antisséptica"><span class="shot-cap"><b>Alta frequência</b>ação calmante e antisséptica</span></div>
-      <div tabindex="0" role="button" data-title="Dra. Val Antoniazzi" data-benefits="Avaliação individual, feita com calma|Mais de 14 anos de experiência|Biomédica com registro CRBM 21641" data-desc="Biomédica (CRBM 21641) há mais de 14 anos. Cada tratamento começa por uma avaliação individual, feita com calma, no consultório do Barreiro." data-msg="Olá, Dra. Val! Vim pelo site e quero agendar uma avaliação." data-cta="Agendar avaliação" class="shot shot-val"><img src="val.jpg" width="720" height="960" loading="lazy" alt="Dra. Val Antoniazzi de jaleco no consultório"><span class="shot-cap"><b>Dra. Val no consultório</b>atendimento individual</span></div>
+      <div tabindex="0" role="button" data-title="Dra. Val Antoniazzi" data-benefits="Avaliação individual, feita com calma|Mais de 14 anos de experiência|Biomédica com registro CRBM 21641" data-desc="Biomédica (CRBM 21641) há mais de 14 anos. Cada tratamento começa por uma avaliação individual, feita com calma, no consultório do Barreiro." data-msg="Olá, Dra. Val! Quero agendar uma avaliação com você." data-cta="Agendar avaliação" class="shot shot-val"><img src="val.jpg" width="720" height="960" loading="lazy" alt="Dra. Val Antoniazzi de jaleco no consultório"><span class="shot-cap"><b>Dra. Val no consultório</b>atendimento individual</span></div>
       <div tabindex="0" role="button" data-title="Microagulhamento" data-benefits="Estimula a produção de colágeno|Melhora a textura e os poros|Suaviza manchas e marcas" data-desc="Microperfurações que estimulam a produção de colágeno, para melhorar a textura, os poros, as manchas e as marcas da pele." data-msg="Olá, Dra. Val! Quero saber mais sobre o microagulhamento." data-cta="Quero agendar" class="shot"><img src="galeria/microagulhamento.jpg" width="600" height="1067" loading="lazy" alt="Microagulhamento, estímulo de colágeno"><span class="shot-cap"><b>Microagulhamento</b>estímulo de colágeno</span></div>
       <div tabindex="0" role="button" data-title="LEDterapia vermelha" data-benefits="Estimula o colágeno|Pele com mais viço|Ajuda a acalmar a pele" data-desc="Luz vermelha que estimula o colágeno e revitaliza a pele, deixando-a com mais viço." data-msg="Olá, Dra. Val! Quero saber mais sobre a LEDterapia vermelha." data-cta="Quero agendar" class="shot"><img src="galeria/led-vermelho.jpg" width="600" height="1067" loading="lazy" alt="LEDterapia vermelha, pele revitalizada"><span class="shot-cap"><b>LEDterapia vermelha</b>pele revitalizada</span></div>
       <div tabindex="0" role="button" data-title="Ventosaterapia" data-benefits="Estimula a circulação|Alivia a tensão muscular|Sensação de leveza e relaxamento" data-desc="Técnica com ventosas que estimula a circulação e ajuda a relaxar a musculatura." data-msg="Olá, Dra. Val! Quero saber mais sobre a ventosaterapia." data-cta="Quero agendar" class="shot"><img src="galeria/ventosaterapia.jpg" width="600" height="1067" loading="lazy" alt="Ventosaterapia, circulação e relaxamento"><span class="shot-cap"><b>Ventosaterapia</b>circulação e relaxamento</span></div>
@@ -1224,8 +1237,9 @@
       <div>
         <h2>Agende sua avaliação</h2>
         <p>Atendimento individual, com hora marcada, no Barreiro.</p>
+        <p class="open-now" hidden></p>
       </div>
-      <a class="btn wa-link" href="#" >Chamar no WhatsApp</a>
+      <a class="btn wa-link" href="#" data-msg="Olá, Dra. Val! Quero marcar um horário para avaliação.">Chamar no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1272,7 +1286,7 @@
       <div class="info">
         <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Endereço</small>Av. Sinfrônio Brochado, 624, sala 109<br>Barreiro, Belo Horizonte, MG, 30640-000</div></div>
         <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Horário</small>Segunda a sexta, das 9h às 18h<br>Sábado, das 9h às 12h · com hora marcada</div></div>
-        <a class="info-item info-link wa-link" href="#" aria-label="Falar com a Dra. Val no WhatsApp, (31) 99711-9993"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></span><span><small>WhatsApp</small>(31) 99711-9993</span></a>
+        <a class="info-item info-link wa-link" href="#" data-msg="Olá, Dra. Val! Quero agendar um horário no consultório do Barreiro." aria-label="Falar com a Dra. Val no WhatsApp, (31) 99711-9993"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></span><span><small>WhatsApp</small>(31) 99711-9993</span></a>
       </div>
       <div class="socials">
         <a href="https://www.instagram.com/valantoniazzi.estetica/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
@@ -1310,7 +1324,7 @@
 </dialog>
 <aside aria-label="Atalhos para agendar pelo WhatsApp">
 <a class="sticky-cta wa-link" href="#" data-msg="Olá, Dra. Val! Vim pelo site e quero agendar uma avaliação."><span>Agende sua avaliação</span><b>WhatsApp</b></a>
-<a class="wa-float wa-link" href="#"  aria-label="Falar no WhatsApp">
+<a class="wa-float wa-link" href="#" data-msg="Olá, Dra. Val! Tenho uma dúvida sobre os procedimentos." aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
 </a>
 </aside>
@@ -1913,6 +1927,32 @@ ${labels}
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       });
     }
+  })();
+
+  // aberto agora: horário do consultório no fuso de Brasília (seg–sex 9h–18h, sáb 9h–12h; a confirmar com a Val)
+  (() => {
+    const els = document.querySelectorAll('.open-now'); if (!els.length) return;
+    const H = {1:[9,18], 2:[9,18], 3:[9,18], 4:[9,18], 5:[9,18], 6:[9,12]};
+    const DIA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'});
+    const WD = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
+    const proximo = d => { for (let k = 1; k <= 7; k++) { const n = (d + k) % 7; if (H[n]) return {n, k}; } };
+    const upd = () => {
+      const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+      const d = WD[parts.weekday], min = +parts.hour * 60 + +parts.minute, h = H[d];
+      let txt, on = false;
+      if (h && min >= h[0] * 60 && min < h[1] * 60) {
+        on = true; const falta = h[1] * 60 - min;
+        txt = falta <= 60 ? `<b>Aberto agora</b> · fecha em ${falta} min` : `<b>Aberto agora</b> · atendimento até as ${h[1]}h`;
+      } else if (h && min < h[0] * 60) {
+        txt = `<b>Abre hoje às ${h[0]}h</b> · pode mandar a sua mensagem, a resposta vem no horário`;
+      } else {
+        const p = proximo(d), quando = p.k === 1 ? 'amanhã' : (p.n === 1 ? 'na segunda' : `${p.n === 6 ? 'no' : 'na'} ${DIA[p.n]}`);
+        txt = `<b>Fechado agora</b> · abre ${quando} às ${H[p.n][0]}h. Pode mandar a sua mensagem`;
+      }
+      els.forEach(el => { el.innerHTML = txt; el.classList.toggle('on', on); el.hidden = false; });
+    };
+    upd(); setInterval(upd, 60000);
   })();
 
   // mapa: carrega o Google Maps só quando a cliente pede

@@ -76,3 +76,9 @@ Regra: nada de `filter`/`backdrop-filter` em coisa que se mexe ou fica fixa na t
 
 ## Menu em tablet (12/12/2026)
 Bug antigo: entre 761 e 1020px o menu em linha não cabia (logo quebrava e "Agendar" saía cortado). O botão de menu agora vale até 1020px (bloco "menu em tablet" no fim do `<style>`).
+
+## Origem do WhatsApp + "Aberto agora" (14/12/2026, branch `val/whatsapp-origem`)
+- Cada botão de WhatsApp manda uma mensagem diferente (`data-msg`), para a Val saber de onde veio o contato, sem custo e sem rastreador. Não repetir mensagem entre botões (checar: 0 repetidas).
+  - Topo "Agendar": "Quero agendar uma avaliação." · Hero: "Vi o seu site e quero agendar a minha avaliação." · Faixa: "Quero marcar um horário para avaliação." · Contato: "...no consultório do Barreiro." · Botão flutuante: "Tenho uma dúvida sobre os procedimentos." · Barra fixa (celular): "Vim pelo site e quero agendar uma avaliação." · Foto da Val na vitrine: "...uma avaliação com você."
+  - Tratamentos: "Quero agendar {botox/preenchimento labial/drenagem linfática}." · Catálogo e vitrine: "Quero saber mais sobre...". Teste: "Fiz o teste no site...". Pele 3D: "Vi no site onde/como...". Calendário: "Fiz {procedimento} em {data} e quero agendar meu retorno."
+- Aviso `.open-now` (hero e faixa): calcula pelo horário de Brasília (Intl, America/Sao_Paulo), atualiza a cada minuto. Horário no JS: seg–sex 9–18, sáb 9–12 (**a confirmar com a Val**; mudar no objeto `H`).
