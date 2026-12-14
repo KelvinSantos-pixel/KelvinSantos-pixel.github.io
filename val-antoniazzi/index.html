@@ -836,6 +836,9 @@
     .burger.open span:nth-child(2){opacity:0}
     .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
   }
+  /* kit de cuidados (14/12/2026) */
+  .care-kit{margin:1rem 0 0;font-size:.95rem}
+  .care-kit a{color:var(--rose-deep);font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1226,6 +1229,7 @@
         <button type="button" class="btn btn-primary cf-ics">Salvar lembretes na agenda</button>
         <a class="btn btn-line cf-wa" href="#" target="_blank" rel="noopener">Agendar meu retorno</a>
       </div>
+      <p class="care-kit"><a href="cuidados/?t=botox">O que é normal sentir e o que evitar depois do procedimento ›</a></p>
       <p class="care-note">Os lembretes ficam só no seu celular, e nada é enviado ao site. Os prazos são uma referência, e a Dra. Val ajusta tudo ao seu caso.</p>
     </div>
   </div>
@@ -1912,7 +1916,8 @@ ${labels}
         empty.hidden = true; line.hidden = false; acts.hidden = false;
         wa.href = waLink(`Olá, Dra. Val! Fiz ${p.n} em ${dmy(d0)} e quero agendar meu retorno.`);
       };
-      tipo.addEventListener('change', upd); data.addEventListener('input', upd);
+      const kit = care.querySelector('.care-kit a');
+      tipo.addEventListener('change', () => { if (kit) kit.href = 'cuidados/?t=' + tipo.value; upd(); }); data.addEventListener('input', upd);
       // lembretes: gera um arquivo de agenda no próprio aparelho, sem enviar nada
       ics.addEventListener('click', () => {
         const p = P[tipo.value], f = d => d.toISOString().slice(0, 10).replace(/-/g, ''), now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';

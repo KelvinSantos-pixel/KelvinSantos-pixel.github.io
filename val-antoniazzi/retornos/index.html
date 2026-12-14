@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Retornos · Dra. Val</title>
+<meta name="theme-color" content="#f6eee8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23a8705f'/><text x='32' y='43' font-family='Georgia' font-size='30' fill='white' text-anchor='middle' font-style='italic'>V</text></svg>">
+<style>
+  @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/playfair-latin-wght-normal.woff2) format('woff2')}
+  @font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2-variations')}
+  :root{--cream:#faf5f0;--rose:#a8705f;--rose-deep:#7e4c3f;--ink:#3a2924;--muted:#6c5851;--white:#fffdfb;--line:rgba(126,76,63,.18);--display:'Playfair Display',Georgia,serif;--text:'Figtree',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.5 var(--text)}
+  .wrap{max-width:860px;margin:0 auto;padding:1.4rem 1.1rem 3rem}
+  h1{font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--display);margin:.4rem 0 .3rem}
+  h2{font:600 1.2rem/1.25 var(--display);margin:0 0 .8rem}
+  .sub{color:var(--muted);margin:0 0 1.4rem}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.2rem;margin:0 0 1rem}
+  form{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:.7rem;align-items:end}
+  label{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;font-weight:600}
+  input,select{font:inherit;font-weight:400;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:600 .9rem/1 var(--text);padding:.75rem 1rem;border-radius:99px;border:1px solid var(--rose-deep);background:var(--rose-deep);color:#fff;text-decoration:none;cursor:pointer;min-height:44px;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--rose-deep)}
+  .btn.sm{padding:.55rem .8rem;min-height:38px;font-size:.85rem}
+  form .btn{grid-column:1/-1;justify-self:start}
+  .summary{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+  .pill{padding:.45rem .8rem;border-radius:99px;background:var(--white);border:1px solid var(--line);font-size:.88rem}
+  .pill b{color:var(--rose-deep)}
+  .group h2 small{font:500 .85rem var(--text);color:var(--muted)}
+  .row{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;padding:.8rem 0;border-top:1px solid var(--line);align-items:center}
+  .row:first-of-type{border-top:0}
+  .who b{font-size:1.02rem}
+  .who span{display:block;color:var(--muted);font-size:.88rem}
+  .who em{font-style:normal;font-weight:600;color:var(--rose-deep)}
+  .late .who em{color:#a3322b}
+  .acts{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
+  .empty{color:var(--muted);margin:0}
+  .tools{display:flex;flex-wrap:wrap;gap:.5rem}
+  .warn{font-size:.88rem;color:var(--muted)}
+  details summary{cursor:pointer;font-weight:600}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  @media (max-width:700px){form{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Retornos das pacientes</h1>
+  <p class="sub">Página só da Dra. Val. Os dados ficam guardados apenas neste aparelho e navegador, sem passar por nenhum servidor.</p>
+
+  <section class="card">
+    <h2>Anotar procedimento</h2>
+    <form id="f" autocomplete="off">
+      <label>Nome da paciente<input name="nome" required maxlength="60"></label>
+      <label>WhatsApp (com DDD)<input name="tel" inputmode="tel" placeholder="31 99999-9999" maxlength="20"></label>
+      <label>Procedimento<select name="proc"></select></label>
+      <label>Data em que fez<input name="data" type="date" required></label>
+      <button class="btn" type="submit">Anotar</button>
+    </form>
+  </section>
+
+  <div class="summary" aria-live="polite"></div>
+  <div id="listas"></div>
+
+  <section class="card">
+    <details>
+      <summary>Cópia de segurança e histórico</summary>
+      <p class="warn">Se o navegador for limpo ou o celular trocado, a lista se perde. Baixe uma cópia de vez em quando e guarde no seu Google Drive ou e-mail. Não use esta página em computador compartilhado.</p>
+      <div class="tools">
+        <button class="btn ghost sm" type="button" id="bk">Baixar cópia (.json)</button>
+        <button class="btn ghost sm" type="button" id="csv">Baixar planilha (.csv)</button>
+        <label class="btn ghost sm" style="flex-direction:row">Restaurar cópia<input type="file" id="imp" accept=".json,application/json" hidden></label>
+      </div>
+      <div id="hist" style="margin-top:1rem"></div>
+    </details>
+  </section>
+</main>
+
+<script>
+(() => {
+  const KEY = 'val-retornos-v1';
+  const SITE = 'https://kelvinsantos-pixel.github.io/val-antoniazzi/cuidados/';
+  // lembretes por procedimento: [dias depois, o que é]
+  const P = {
+    botox: {n:'Botox', r:[[15,'revisão'],[120,'retoque']]},
+    labial: {n:'Preenchimento labial', r:[[15,'revisão'],[240,'manutenção']]},
+    bio: {n:'Bioestimulador', r:[[45,'próxima sessão'],[365,'manutenção']]},
+    fios: {n:'Fios de PDO', r:[[15,'revisão'],[240,'manutenção']]},
+    drenagem: {n:'Drenagem / pós-operatório', r:[[7,'nova sessão'],[30,'revisão do protocolo']]}
+  };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dmy = d => d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'});
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dia = s => new Date(s + 'T12:00');
+  const hoje = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
+
+  let db = [];
+  try { db = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { db = []; }
+  const salva = () => localStorage.setItem(KEY, JSON.stringify(db));
+
+  const sel = $('#f select'); Object.entries(P).forEach(([k, p]) => sel.add(new Option(p.n, k)));
+  $('#f [name=data]').max = iso(new Date());
+
+  // próximo lembrete ainda não feito de cada registro
+  const proximo = x => {
+    const p = P[x.proc]; if (!p) return null;
+    for (let i = 0; i < p.r.length; i++) {
+      if (x.feitos.includes(i)) continue;
+      const d = dia(x.data); d.setDate(d.getDate() + p.r[i][0]);
+      return {i, d, tipo: p.r[i][1]};
+    }
+    return null;
+  };
+
+  const fone = t => { let n = String(t || '').replace(/\D/g, ''); if (!n) return ''; if (n.startsWith('55') && n.length >= 12) return n; return '55' + n; };
+  const msg = (x, nx) => {
+    const p = P[x.proc], nome = x.nome.trim().split(/\s+/)[0];
+    const fez = dmy(dia(x.data));
+    const corpo = nx.tipo === 'revisão'
+      ? `Oi, ${nome}! Aqui é a Dra. Val. Já faz uns 15 dias do seu ${p.n} (${fez}), está na hora da revisão. Qual dia fica bom para você?`
+      : `Oi, ${nome}! Aqui é a Dra. Val. Seu ${p.n} foi em ${fez} e está chegando a hora da ${nx.tipo}. Quer que eu reserve um horário para você?`;
+    return `${corpo}\n\nSeus cuidados: ${SITE}?t=${x.proc}`;
+  };
+  const wa = (x, nx) => { const t = fone(x.tel), q = encodeURIComponent(msg(x, nx)); return t ? `https://api.whatsapp.com/send?phone=${t}&text=${q}` : `https://api.whatsapp.com/send?text=${q}`; };
+
+  function render() {
+    const h = hoje(), em14 = new Date(h); em14.setDate(em14.getDate() + 14);
+    const ativos = db.map(x => ({x, nx: proximo(x)})).filter(o => o.nx).sort((a, b) => a.nx.d - b.nx.d);
+    const g = {late: [], soon: [], later: []};
+    ativos.forEach(o => (o.nx.d < h ? g.late : o.nx.d <= em14 ? g.soon : g.later).push(o));
+    $('.summary').innerHTML = `<span class="pill"><b>${g.late.length}</b> atrasados</span><span class="pill"><b>${g.soon.length}</b> nos próximos 14 dias</span><span class="pill"><b>${g.later.length}</b> mais para frente</span>`;
+    const bloco = (t, sub, arr, cls) => `<section class="card group ${cls}"><h2>${t} <small>${sub}</small></h2>${arr.length ? arr.map(({x, nx}) => {
+      const dias = Math.round((nx.d - h) / 864e5), quando = dias === 0 ? 'hoje' : dias < 0 ? `há ${-dias} dias` : `em ${dias} dias`;
+      return `<div class="row"><div class="who"><b>${esc(x.nome)}</b><span>${esc(P[x.proc].n)} em ${dmy(dia(x.data))}${x.avisado ? ` · mensagem enviada em ${esc(x.avisado)}` : ''}</span><span>${esc(nx.tipo[0].toUpperCase() + nx.tipo.slice(1))}: <em>${dmy(nx.d)} (${quando})</em></span></div>
+        <div class="acts"><a class="btn sm" data-a="msg" data-id="${x.id}" href="${wa(x, nx)}" target="_blank" rel="noopener noreferrer">Mandar mensagem</a>
+        <button class="btn ghost sm" data-a="ok" data-id="${x.id}" type="button">Já agendou</button>
+        <button class="btn ghost sm" data-a="del" data-id="${x.id}" type="button" aria-label="Tirar ${esc(x.nome)} da lista">Tirar</button></div></div>`;
+    }).join('') : '<p class="empty">Ninguém aqui.</p>'}</section>`;
+    $('#listas').innerHTML = bloco('Atrasados', 'já passou da data', g.late, 'late') + bloco('Próximos 14 dias', 'mandar mensagem agora', g.soon, '') + bloco('Mais para frente', '', g.later, '');
+    const fim = db.filter(x => !proximo(x));
+    $('#hist').innerHTML = fim.length ? `<p class="warn">Concluídos (todos os lembretes feitos): ${fim.map(x => `${esc(x.nome)} · ${esc(P[x.proc] ? P[x.proc].n : x.proc)} (${dmy(dia(x.data))})`).join('; ')}</p>` : '';
+  }
+
+  $('#f').addEventListener('submit', e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    // procedimento antigo: lembretes vencidos há mais de 7 dias já ficaram para trás (o último sempre fica)
+    const lim = hoje(); lim.setDate(lim.getDate() - 7);
+    const feitos = P[f.get('proc')].r.map(([d], i) => i).filter(i => { if (i === P[f.get('proc')].r.length - 1) return false; const d = dia(f.get('data')); d.setDate(d.getDate() + P[f.get('proc')].r[i][0]); return d < lim; });
+    db.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: f.get('nome').trim(), tel: f.get('tel').trim(), proc: f.get('proc'), data: f.get('data'), feitos, avisado: ''});
+    salva(); e.target.reset(); render(); e.target.nome.focus();
+  });
+
+  $('#listas').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const x = db.find(y => y.id === b.dataset.id); if (!x) return;
+    if (b.dataset.a === 'msg') { x.avisado = dmy(new Date()); salva(); setTimeout(render, 300); return; }
+    if (b.dataset.a === 'ok') { const nx = proximo(x); if (nx) x.feitos.push(nx.i); x.avisado = ''; }
+    if (b.dataset.a === 'del') { if (!confirm(`Tirar ${x.nome} da lista? Isso não pode ser desfeito (a não ser por uma cópia de segurança).`)) return; db = db.filter(y => y !== x); }
+    salva(); render();
+  });
+
+  const baixa = (txt, nome, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: tipo})); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  $('#bk').addEventListener('click', () => baixa(JSON.stringify(db, null, 1), `retornos-${iso(new Date())}.json`, 'application/json'));
+  $('#csv').addEventListener('click', () => {
+    const q = v => `"${String(v).replace(/"/g, '""')}"`;
+    const linhas = [['Nome', 'WhatsApp', 'Procedimento', 'Data', 'Próximo lembrete', 'Data do lembrete'].map(q).join(';'),
+      ...db.map(x => { const nx = proximo(x); return [x.nome, x.tel, P[x.proc] ? P[x.proc].n : x.proc, dmy(dia(x.data)), nx ? nx.tipo : 'concluído', nx ? dmy(nx.d) : ''].map(q).join(';'); })];
+    baixa('﻿' + linhas.join('\r\n'), `retornos-${iso(new Date())}.csv`, 'text/csv');
+  });
+  $('#imp').addEventListener('change', async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const novo = JSON.parse(await file.text());
+      if (!Array.isArray(novo) || !novo.every(x => x && x.id && x.nome && x.data && Array.isArray(x.feitos))) throw 0;
+      const ids = new Set(db.map(x => x.id)); const add = novo.filter(x => !ids.has(x.id));
+      db = db.concat(add); salva(); render(); alert(`${add.length} registro(s) restaurado(s).`);
+    } catch (err) { alert('Esse arquivo não é uma cópia válida desta lista.'); }
+    e.target.value = '';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
